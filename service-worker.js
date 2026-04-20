@@ -1,8 +1,8 @@
 const CACHE_NAME = 'mla-cop-v1';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/app.html',
+  '/mla-cop-tool/',
+  '/mla-cop-tool/index.html',
+  '/mla-cop-tool/app.html',
   '/css/main.css',
   '/css/print.css',
   '/js/storage.js',
