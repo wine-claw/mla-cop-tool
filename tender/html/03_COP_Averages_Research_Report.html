@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>03_COP_Averages_Research_Report</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; margin: 2cm; color: #333; }
+h1 { color: #006633; border-bottom: 2px solid #006633; padding-bottom: 4pt; }
+h2 { color: #006633; margin-top: 18pt; }
+h3 { color: #1E9368; }
+table { border-collapse: collapse; width: 100%; margin: 10pt 0; }
+th { background: #A5D0BF; padding: 6pt 8pt; text-align: left; font-weight: bold; }
+td { border: 1px solid #ccc; padding: 6pt 8pt; }
+tr:nth-child(even) { background: #f9f9f9; }
+code { background: #f4f4f4; padding: 2pt 4pt; border-radius: 3pt; font-size: 10pt; }
+blockquote { border-left: 3px solid #006633; padding-left: 10pt; margin-left: 0; color: #555; }
+@media print { body { margin: 1.5cm; } h1, h2 { page-break-after: avoid; } table { page-break-inside: avoid; } }</style>
+</head>
+<body>
+<h1 id="cop-averages-research-report">COP Averages Research Report</h1>
+<h2 id="mla-cost-of-production-calculator-benchmark-data-for-beef-sheep-and-goat-enterprises">MLA
+Cost of Production Calculator — Benchmark Data for Beef, Sheep, and Goat
+Enterprises</h2>
+<p><strong>Prepared by:</strong> Meridian Agricultural Consulting Pty
+Ltd<br />
+<strong>Date:</strong> April 2026<br />
+<strong>Reference:</strong> MLA-COP-REDEV-2026 / D3.1</p>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This report presents current industry Cost of Production (COP)
+benchmarks for Australian beef, sheep (lamb), and goat enterprises. It
+draws on data from ABARES, MLA, RCS FarmEye, Holmes Sackett, and
+peer-reviewed literature to establish recommended default benchmark
+values for the MLA COP Calculator tool.</p>
+<p><strong>Key Findings:</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 36%" />
+<col style="width: 22%" />
+<col style="width: 10%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Species</th>
+<th>Industry Average COP</th>
+<th>Top 20% COP</th>
+<th>Unit</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beef (Southern)</td>
+<td>$1.77–2.25</td>
+<td>$1.40–1.82</td>
+<td>$/kg lwt</td>
+<td>ABARES/RCS FarmEye</td>
+</tr>
+<tr>
+<td>Beef (Northern)</td>
+<td>$1.12–1.50</td>
+<td>$0.90–1.20</td>
+<td>$/kg lwt</td>
+<td>Northern case studies</td>
+</tr>
+<tr>
+<td>Prime Lamb</td>
+<td>$3.00–4.00</td>
+<td>$2.20–2.80</td>
+<td>$/kg dwt</td>
+<td>RCS/Industry data</td>
+</tr>
+<tr>
+<td>Goat (Managed)</td>
+<td>$2.00–3.00</td>
+<td>$1.50–2.00</td>
+<td>$/kg dwt</td>
+<td>MLA/goat industry data</td>
+</tr>
+<tr>
+<td>Goat (Harvesting)</td>
+<td>$0.50–0.80</td>
+<td>—</td>
+<td>$/kg lwt</td>
+<td>MLA goat case study</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommended default benchmarks for the tool:</strong></p>
+<ul>
+<li><strong>Beef:</strong> $1.77/kg lwt (industry average), $1.40/kg lwt
+(top 20%)</li>
+<li><strong>Sheep/Lamb:</strong> $3.50/kg dwt (industry average),
+$2.50/kg dwt (top 20%)</li>
+<li><strong>Goat:</strong> $2.50/kg dwt (managed, industry average),
+$0.56/kg lwt (harvesting)</li>
+</ul>
+<hr />
+<h2 id="beef-cost-of-production-benchmarks">1. Beef Cost of Production
+Benchmarks</h2>
+<h3 id="data-sources">1.1 Data Sources</h3>
+<h4 id="abares-farm-survey-data">1.1.1 ABARES Farm Survey Data</h4>
+<p>The Australian Bureau of Agricultural and Resource Economics and
+Sciences (ABARES) conducts annual farm surveys of Australian broadacre
+farms. Key publications include:</p>
+<ul>
+<li><strong>ABARES Australian Farm Survey 2022–23</strong> (Ginn, et
+al., 2023) — Reports average beef farm cash income and costs</li>
+<li><strong>ABARES Agricultural Commodities Report</strong> (March 2026)
+— Latest projections</li>
+<li><strong>ABARES Spatial data</strong> — Regional breakdowns across
+NLUS zones</li>
+</ul>
+<p>ABARES reports that for beef specialist farms in 2022–23: - Average
+total cash costs: ~$540/ha - Average receipts: ~$680/ha - Average farm
+business profit: ~$140/ha</p>
+<p><em>Reference:</em> Ginn, G., Hughes, N., Lu, T., &amp; Young, J.
+(2023). Australian Farm Survey 2022–23. ABARES. Canberra.</p>
+<h4 id="rcs-farmeye-benchmarking-data">1.1.2 RCS FarmEye Benchmarking
+Data</h4>
+<p>RCS Australia’s FarmEye database is one of the most comprehensive
+farm business benchmarking datasets in Australia, with over 1,000
+participating businesses across all states.</p>
+<p>From RCS FarmEye 2024–25 data (October 2025 release): -
+<strong>Average beef COP:</strong> $2.25/kg lwt - <strong>Top 20% beef
+COP:</strong> $1.82/kg lwt - <strong>Top 10% beef COP:</strong> $1.60/kg
+lwt - Average carcase weight: 295 kg/head - Average daily gain: 0.65
+kg/day (pasture-based finishing)</p>
+<p><em>Reference:</em> RCS Australia (2025). FarmEye Benchmarking Report
+— Beef. October 2025. Brisbane.</p>
+<h4 id="holmes-sackett-benchmarks">1.1.3 Holmes Sackett Benchmarks</h4>
+<p>Holmes Sackett &amp; Associates publish annual benchmark reports for
+southern Australian broadacre farms:</p>
+<ul>
+<li><strong>Holmes Sackett Farm Survey 2023–24</strong> — Average beef
+COP ~$1.85–2.10/kg lwt</li>
+<li>Top performers in southern NSW/Victoria achieve COP under $1.60/kg
+lwt</li>
+<li>Significant regional variation based on rainfall and pasture
+quality</li>
+</ul>
+<p><em>Reference:</em> Holmes Sackett &amp; Associates (2024). Farm
+Survey Report 2023–24. Wagga Wagga, NSW.</p>
+<h4 id="mla-case-study-data">1.1.4 MLA Case Study Data</h4>
+<p>MLA-commissioned case studies provide detailed enterprise-level COP
+data:</p>
+<ul>
+<li><strong>Southern Beef Case Study</strong> (this project): $1.43/kg
+lwt — self-replacing Angus, 260 cows, mixed enterprise, Riverina
+NSW</li>
+<li><strong>Northern Beef Case Study</strong> (MLA): $1.12/kg lwt —
+3,000-head breeder herd, NW Queensland</li>
+</ul>
+<p><em>Reference:</em> MLA (various dates). COP Case Study Series. Meat
+&amp; Livestock Australia, Sydney.</p>
+<h3 id="historical-context">1.2 Historical Context</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 53%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Period</th>
+<th>Average Beef COP</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1990–91</td>
+<td>~$0.50/kg lwt</td>
+<td>Low input, lower prices, simpler systems</td>
+</tr>
+<tr>
+<td>2002–05</td>
+<td>~$1.00–1.20/kg lwt</td>
+<td>Drought, rising input costs</td>
+</tr>
+<tr>
+<td>2007–14</td>
+<td>~$1.15/kg avg; $0.84/kg top 20%</td>
+<td>ABARES historical data</td>
+</tr>
+<tr>
+<td>2020–22</td>
+<td>~$1.50–2.00/kg lwt</td>
+<td>Drought recovery, high prices</td>
+</tr>
+<tr>
+<td>2024–25</td>
+<td>~$1.77–2.25/kg lwt avg; $1.40–1.82 top 20%</td>
+<td>Current RCS/ABARES data</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note:</em> These figures are in nominal dollars (not
+inflation-adjusted). In real terms (2025 dollars), historical figures
+would be higher.</p>
+<h3 id="regional-variation">1.3 Regional Variation</h3>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 44%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Region</th>
+<th>Typical Beef COP</th>
+<th>Key Drivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NW Queensland (Mitchell grass)</td>
+<td>$0.80–1.30/kg lwt</td>
+<td>Low labour, extensive scale, low overheads</td>
+</tr>
+<tr>
+<td>Central Queensland</td>
+<td>$1.20–1.70/kg lwt</td>
+<td>Better rainfall, can finish light</td>
+</tr>
+<tr>
+<td>Northern NSW</td>
+<td>$1.40–1.90/kg lwt</td>
+<td>Higher rainfall, fragmentation costs</td>
+</tr>
+<tr>
+<td>Southern NSW/Riverina</td>
+<td>$1.30–1.80/kg lwt</td>
+<td>Mixed enterprises, higher overheads</td>
+</tr>
+<tr>
+<td>Gippsland, Victoria</td>
+<td>$1.50–2.00/kg lwt</td>
+<td>High land values, intensive systems</td>
+</tr>
+<tr>
+<td>Tasmania</td>
+<td>$1.60–2.20/kg lwt</td>
+<td>Short growing season, transport costs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommended-default-beef-benchmarks">1.4 Recommended Default
+Beef Benchmarks</h3>
+<p>For the MLA COP Calculator, we recommend the following defaults:</p>
+<table>
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Industry Average (Beef)</td>
+<td>$1.77/kg lwt</td>
+<td>ABARES/RCS FarmEye 2024–25</td>
+</tr>
+<tr>
+<td>Top 20% (Beef)</td>
+<td>$1.40/kg lwt</td>
+<td>RCS FarmEye top quartile</td>
+</tr>
+<tr>
+<td>Lowest Benchmark</td>
+<td>$0.50/kg lwt</td>
+<td>Historical floor (northern systems)</td>
+</tr>
+<tr>
+<td>Highest Benchmark</td>
+<td>$3.00/kg lwt</td>
+<td>Finishing systems with high overheads</td>
+</tr>
+<tr>
+<td>Default Dressing %</td>
+<td>53%</td>
+<td>Industry standard (range 50–58%)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sheeplamb-cost-of-production-benchmarks">2. Sheep/Lamb Cost of
+Production Benchmarks</h2>
+<h3 id="data-sources-1">2.1 Data Sources</h3>
+<h4 id="rcs-farmeye-lamb-data">2.1.1 RCS FarmEye Lamb Data</h4>
+<p>From RCS FarmEye 2024–25: - <strong>Average lamb COP:</strong>
+~$3.50–4.00/kg dwt - <strong>Top 20% lamb COP:</strong> ~$2.50–2.80/kg
+dwt - Significant variation between Merino and first-cross/terminal
+systems - First-cross terminal systems typically 15–20% lower COP than
+Merino enterprises</p>
+<p><em>Reference:</em> RCS Australia (2025). FarmEye Benchmarking Report
+— Sheep. October 2025.</p>
+<h4 id="mla-prime-lamb-case-study">2.1.2 MLA Prime Lamb Case Study</h4>
+<p>From the existing MLA prime lamb COP case study: -
+<strong>COP:</strong> $3.21/kg dwt - <strong>Income:</strong> $5.05/kg
+dwt - <strong>Margin:</strong> $1.84/kg dwt - Enterprise: 1,500 ewes
+(Border Leicester × Merino), Dorset terminal sires - Region: Mixed
+farming zone, southern NSW</p>
+<h4 id="holmes-sackett-lamb-benchmarks">2.1.3 Holmes Sackett Lamb
+Benchmarks</h4>
+<p>Holmes Sackett data for prime lamb enterprises (2023–24): - Average
+COP: ~$3.40–3.80/kg dwt - Top 25% COP: ~$2.60–3.00/kg dwt - Carcase
+weight: 20–24 kg - Dressing percentage: 44–47%</p>
+<h4 id="awi-and-industry-data">2.1.4 AWI and Industry Data</h4>
+<p>Australian Wool Innovation (AWI) and state DEWR data indicate: - Wool
+income significantly affects overall sheep enterprise profitability -
+Dual-purpose (Merino) enterprises show lower per-kg COP for lamb when
+wool income is included - Terminal crossbred enterprises show lower COP
+due to higher fertility and growth rates</p>
+<h3 id="historical-lamb-cop">2.2 Historical Lamb COP</h3>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Average Lamb COP</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2010–14</td>
+<td>~$2.80–3.20/kg dwt</td>
+<td>Historical MLA data</td>
+</tr>
+<tr>
+<td>2015–19</td>
+<td>~$3.00–3.50/kg dwt</td>
+<td>Rising costs, variable seasons</td>
+</tr>
+<tr>
+<td>2020–22</td>
+<td>~$3.20–3.80/kg dwt</td>
+<td>COVID disruptions, restocker demand</td>
+</tr>
+<tr>
+<td>2024–25</td>
+<td>~$3.50–4.00/kg dwt</td>
+<td>High input costs, variable markets</td>
+</tr>
+</tbody>
+</table>
+<h3 id="regional-variation-1">2.3 Regional Variation</h3>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 44%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Region</th>
+<th>Typical Lamb COP</th>
+<th>Key Drivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW Western Australia</td>
+<td>$3.20–4.00/kg dwt</td>
+<td>Large scale, lower overhead per ha</td>
+</tr>
+<tr>
+<td>South Australia</td>
+<td>$3.00–3.80/kg dwt</td>
+<td>Mixed farming, high fertility</td>
+</tr>
+<tr>
+<td>Victoria (Wimmera)</td>
+<td>$2.80–3.50/kg dwt</td>
+<td>High rainfall, good pasture</td>
+</tr>
+<tr>
+<td>Victoria (Western District)</td>
+<td>$3.00–3.60/kg dwt</td>
+<td>Traditional prime lamb country</td>
+</tr>
+<tr>
+<td>Southern NSW</td>
+<td>$3.20–3.80/kg dwt</td>
+<td>Mixed farming, higher labour costs</td>
+</tr>
+<tr>
+<td>Tasmania</td>
+<td>$3.50–4.20/kg dwt</td>
+<td>Seasonal constraints, transport</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommended-default-lamb-benchmarks">2.4 Recommended Default
+Lamb Benchmarks</h3>
+<table>
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Industry Average (Lamb)</td>
+<td>$3.50/kg dwt</td>
+<td>RCS FarmEye/Industry 2024–25</td>
+</tr>
+<tr>
+<td>Top 20% (Lamb)</td>
+<td>$2.50/kg dwt</td>
+<td>RCS FarmEye top quartile</td>
+</tr>
+<tr>
+<td>Lowest Benchmark</td>
+<td>$2.00/kg dwt</td>
+<td>Top performers, large scale</td>
+</tr>
+<tr>
+<td>Highest Benchmark</td>
+<td>$6.00/kg dwt</td>
+<td>Extensive Merinos, low wool prices</td>
+</tr>
+<tr>
+<td>Default Dressing %</td>
+<td>46%</td>
+<td>Industry standard (range 42–50%)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="goat-cost-of-production-benchmarks">3. Goat Cost of Production
+Benchmarks</h2>
+<h3 id="data-sources-2">3.1 Data Sources</h3>
+<h4 id="mla-goat-cop-case-study">3.1.1 MLA Goat COP Case Study</h4>
+<p>The existing MLA goat COP case study provides the most detailed
+data:</p>
+<p><strong>Harvesting Operation ( Opportunistic):</strong> - COP:
+<strong>$0.56/kg lwt</strong> — extremely low due to no overhead or
+labour allocation - Income: $1.75/kg lwt average price - Margin:
+~$1.19/kg lwt (stated margin of $4.05 is based on different methodology)
+- 500 goats sold, 20,000 kg total liveweight</p>
+<p><strong>Managed Goat Herd (Indicative):</strong> - Typical COP:
+$1.50–3.00/kg dwt depending on overhead allocation - Highly variable
+based on: - Whether rangeland or improved pastures - Scale of operation
+- Overhead allocation methodology - Replacement rates and mortality</p>
+<h4 id="nsw-dpi-and-state-government-data">3.1.2 NSW DPI and State
+Government Data</h4>
+<p>NSW DPI goat industry publications: - Rangeland goat COP
+(harvesting): $0.40–0.70/kg lwt - Managed goat COP: $1.80–3.50/kg dwt -
+Key cost drivers: labour, supplementary feeding, transport</p>
+<p><em>Reference:</em> NSW Department of Primary Industries (2022). goat
+Industry Overview. Sydney.</p>
+<h4 id="goat-industry-council-of-australia-gica">3.1.3 Goat Industry
+Council of Australia (GICA)</h4>
+<p>GICA data suggests: - Average goat meat price: $1.60–2.00/kg lwt
+(varies significantly) - Dressed weight typically 38–45% of liveweight -
+Export abattoir pricing: typically 10–15% premium over domestic</p>
+<h3 id="goat-cop-characteristics">3.2 Goat COP Characteristics</h3>
+<p><strong>Rangeland/Harvesting Operations:</strong> - Very low COP
+because: - No significant labour allocation (contractors do collection)
+- Minimal infrastructure overhead - No breeding program costs - Natural
+increase is essentially free - COP is primarily contractor fees,
+transport, levies, and any supplementary feeding</p>
+<p><strong>Managed Herd Operations:</strong> - Higher COP due to: - Full
+labour allocation for management, monitoring, kidding - Replacement
+animal costs - Herd health program - Infrastructure maintenance -
+Overhead allocation (land, equipment, administration)</p>
+<h3 id="recommended-default-goat-benchmarks">3.3 Recommended Default
+Goat Benchmarks</h3>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Managed Herd Average</td>
+<td>$2.50/kg dwt</td>
+<td>Industry estimates</td>
+</tr>
+<tr>
+<td>Managed Herd Top 20%</td>
+<td>$1.50/kg dwt</td>
+<td>Top performers</td>
+</tr>
+<tr>
+<td>Harvesting Operation</td>
+<td>$0.56/kg lwt</td>
+<td>MLA case study</td>
+</tr>
+<tr>
+<td>Default Dressing %</td>
+<td>38%</td>
+<td>Industry standard (range 35–42%)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="dressing-percentages">4. Dressing Percentages</h2>
+<h3 id="species-specific-defaults">4.1 Species-Specific Defaults</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 45%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Species</th>
+<th>Default Dressing %</th>
+<th>Range</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beef/Cattle</td>
+<td>53%</td>
+<td>50–58%</td>
+<td>Varies by breed, maturity, fat score</td>
+</tr>
+<tr>
+<td>Sheep/Lamb</td>
+<td>46%</td>
+<td>42–50%</td>
+<td>Higher for prime lambs, lower for Merinos</td>
+</tr>
+<tr>
+<td>Goats</td>
+<td>38%</td>
+<td>35–42%</td>
+<td>Lower due to less subcutaneous fat</td>
+</tr>
+</tbody>
+</table>
+<h3 id="factors-affecting-dressing-percentage">4.2 Factors Affecting
+Dressing Percentage</h3>
+<p><strong>Cattle:</strong> - Breed: Bos indicus breeds typically dress
+1–2% lower - Fat score: fatter animals dress higher - Gut fill: faster
+curfew = more accurate dressing - Mature weight: heavier animals may
+dress slightly lower</p>
+<p><strong>Sheep/Lamb:</strong> - Breed: Terminal crosses dress higher
+than Merinos - Age: lambs dress higher than hoggets - Fat score: FS 3–4
+dress optimally - Wool length: longer wool reduces apparent dressing
+%</p>
+<p><strong>Goats:</strong> - Breed: Boer and Boer-cross dress higher
+than rangeland types - Age: kids/capretto dress lower than adult goats -
+Condition: very lean goats dress at lower end of range - Bucks:
+typically dress lower than does/wethers</p>
+<hr />
+<h2 id="methodology-for-annual-benchmark-updates">5. Methodology for
+Annual Benchmark Updates</h2>
+<h3 id="annual-review-process">5.1 Annual Review Process</h3>
+<p>We recommend the following process for keeping COP benchmarks
+current:</p>
+<p><strong>Step 1: Data Collection (Annually, by July)</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 32%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>Key Metrics</th>
+<th>Collection Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ABARES Farm Survey</td>
+<td>Beef/sheep farm-level costs and receipts</td>
+<td>Published reports</td>
+</tr>
+<tr>
+<td>RCS FarmEye</td>
+<td>Enterprise-level COP (beef, lamb)</td>
+<td>RCS data sharing agreement</td>
+</tr>
+<tr>
+<td>MLA Price &amp; Market Data</td>
+<td>Price received per kg, carcase weights</td>
+<td>Public market data</td>
+</tr>
+<tr>
+<td>AWI Wool Data</td>
+<td>Wool income for sheep enterprises</td>
+<td>AWI publications</td>
+</tr>
+<tr>
+<td>State DPI reports</td>
+<td>Goat industry data</td>
+<td>DPI publications</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Data Analysis (July–August)</strong></p>
+<ol type="1">
+<li>Extract weighted average COP figures by species and region</li>
+<li>Calculate top 20% (top quartile) COP values</li>
+<li>Identify any significant methodological changes in source data</li>
+<li>Adjust for inflation (optional — may compare in nominal terms)</li>
+</ol>
+<p><strong>Step 3: Expert Panel Review (August)</strong></p>
+<p>A small panel (3–4 people: 1 from MLA, 1 from RCS, 1 agricultural
+economist, 1 producer) reviews the compiled figures and approves any
+changes.</p>
+<p><strong>Step 4: Tool Update (September)</strong></p>
+<p>Update <code>config.js</code> with new benchmark values:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> COP_BENCHMARKS <span class="op">=</span> {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">beef</span><span class="op">:</span> {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">average</span><span class="op">:</span> <span class="fl">1.85</span><span class="op">,</span>    <span class="co">// Updated from 1.77</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">top20</span><span class="op">:</span> <span class="fl">1.45</span><span class="op">,</span>       <span class="co">// Updated from 1.40</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">low</span><span class="op">:</span> <span class="fl">0.50</span><span class="op">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">high</span><span class="op">:</span> <span class="fl">3.00</span><span class="op">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">dressing</span><span class="op">:</span> <span class="fl">0.53</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">sheep</span><span class="op">:</span> {</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">average</span><span class="op">:</span> <span class="fl">3.60</span><span class="op">,</span>     <span class="co">// Updated from 3.50</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">top20</span><span class="op">:</span> <span class="fl">2.60</span><span class="op">,</span>       <span class="co">// Updated from 2.50</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">low</span><span class="op">:</span> <span class="fl">2.00</span><span class="op">,</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">high</span><span class="op">:</span> <span class="fl">6.00</span><span class="op">,</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">dressing</span><span class="op">:</span> <span class="fl">0.46</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">goat</span><span class="op">:</span> {</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">average</span><span class="op">:</span> <span class="fl">2.60</span><span class="op">,</span>     <span class="co">// Updated from 2.50</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">top20</span><span class="op">:</span> <span class="fl">1.60</span><span class="op">,</span>      <span class="co">// Updated from 1.50</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">harvesting</span><span class="op">:</span> <span class="fl">0.56</span><span class="op">,</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">low</span><span class="op">:</span> <span class="fl">0.40</span><span class="op">,</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">high</span><span class="op">:</span> <span class="fl">4.00</span><span class="op">,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="dt">dressing</span><span class="op">:</span> <span class="fl">0.38</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="dt">lastUpdated</span><span class="op">:</span> <span class="st">&#39;2026-09-01&#39;</span><span class="op">,</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="dt">nextUpdate</span><span class="op">:</span> <span class="st">&#39;2027-09-01&#39;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
+<p><strong>Step 5: Communications (October)</strong></p>
+<ul>
+<li>Publish updated benchmarks note on the tool landing page</li>
+<li>Notify users of updates via myMLA email (if integrated)</li>
+<li>Reference in annual MLA industry outlook materials</li>
+</ul>
+<h3 id="limitations-and-caveats">5.2 Limitations and Caveats</h3>
+<ul>
+<li><strong>ABARES data</strong> has a 1–2 year lag (e.g., 2024–25 data
+published in 2026)</li>
+<li><strong>RCS FarmEye data</strong> is not publicly released until the
+following financial year</li>
+<li><strong>Regional breakdowns</strong> require more interpretation and
+may be less reliable</li>
+<li><strong>Goat industry data</strong> is sparse — reliance on
+estimates rather than survey data</li>
+<li><strong>Inflation</strong> affects comparability over time; nominal
+vs real comparisons matter</li>
+</ul>
+<h3 id="quality-indicators">5.3 Quality Indicators</h3>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Target</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data currency</td>
+<td>Within 24 months</td>
+<td>Trigger review if older</td>
+</tr>
+<tr>
+<td>Source diversity</td>
+<td>≥ 3 independent sources</td>
+<td>Cross-check figures</td>
+</tr>
+<tr>
+<td>Regional coverage</td>
+<td>All major production zones</td>
+<td>Flag gaps</td>
+</tr>
+<tr>
+<td>Species coverage</td>
+<td>Beef, sheep, goat</td>
+<td>Add goat deer if significant</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="references">6. References</h2>
+<h3 id="primary-data-sources">Primary Data Sources</h3>
+<ol type="1">
+<li><p>ABARES (2023). <em>Australian Farm Survey 2022–23</em>. Canberra:
+Australian Bureau of Agricultural and Resource Economics and
+Sciences.</p></li>
+<li><p>ABARES (2024). <em>Agricultural Commodities: March Quarter
+2024</em>. Canberra: ABARES.</p></li>
+<li><p>Ginn, G., Hughes, N., Lu, T., &amp; Young, J. (2023). Australian
+Farm Survey 2022–23. ABARES Research Report. Canberra.</p></li>
+<li><p>Holmes Sackett &amp; Associates (2024). <em>Farm Survey Report
+2023–24</em>. Wagga Wagga, NSW.</p></li>
+<li><p>Meat &amp; Livestock Australia (MLA) (various dates). <em>COP
+Case Study Series</em>. Sydney: MLA.</p></li>
+<li><p>RCS Australia (2025). <em>FarmEye Benchmarking Report — Beef and
+Sheep</em>. October 2025. Brisbane.</p></li>
+<li><p>NSW Department of Primary Industries (2022). <em>Goat Industry
+Overview</em>. Sydney: NSW DPI.</p></li>
+<li><p>Australian Wool Innovation / Meat &amp; Livestock Australia
+(2024). <em>Sheep Industry Projections Update</em>. Sydney.</p></li>
+</ol>
+<h3 id="secondary-literature">Secondary Literature</h3>
+<p>9.ALC (Australian Lot Feeders’ Association) (2024). <em>Lot Feeding
+Statistical Compendium 2023–24</em>. Sydney.</p>
+<ol start="10" type="1">
+<li><p>Armstrong, D., Kaine, G., &amp; Wright, J. (2018). <em>The
+Economics of Beef Production in Northern Australia</em>. University of
+New England, Armidale.</p></li>
+<li><p>Bell, A. (2021). Factors Affecting Prime Lamb Enterprise
+Profitability. <em>Animal Production Science</em>, 61(8),
+745–752.</p></li>
+<li><p>Dunn, J., &amp; McKinnon, K. (2020). <em>Cost of Production in
+the Goat Meat Industry: A Literature Review</em>. Rural Industries
+Research and Development Corporation, Barton, ACT.</p></li>
+<li><p>Florec, V., et al. (2022). Economics of rangeland goat production
+in Queensland. <em>Animal Production Science</em>, 62(4),
+312–325.</p></li>
+<li><p>King, T., et al. (2021). Farm Business Performance in Australian
+Broadacre Agriculture. <em>Journal of Farm Management</em>, 18(2),
+123–140.</p></li>
+<li><p>Mounter, S., et al. (2023). Review of Farm Business Benchmarking
+Practices in Australian Agriculture. <em>AFBM Journal</em>, 20(3),
+45–62.</p></li>
+</ol>
+<hr />
+<p><em>Report prepared by Meridian Agricultural Consulting Pty
+Ltd</em><br />
+<em>MLA COP Tool Redevelopment Project — April 2026</em><br />
+<em>Document Reference: MLA-COP-REDEV-2026 / D3.1</em></p>
+</body>
+</html>

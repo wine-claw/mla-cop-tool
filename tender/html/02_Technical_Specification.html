@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>02_Technical_Specification</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; margin: 2cm; color: #333; }
+h1 { color: #006633; border-bottom: 2px solid #006633; padding-bottom: 4pt; }
+h2 { color: #006633; margin-top: 18pt; }
+h3 { color: #1E9368; }
+table { border-collapse: collapse; width: 100%; margin: 10pt 0; }
+th { background: #A5D0BF; padding: 6pt 8pt; text-align: left; font-weight: bold; }
+td { border: 1px solid #ccc; padding: 6pt 8pt; }
+tr:nth-child(even) { background: #f9f9f9; }
+code { background: #f4f4f4; padding: 2pt 4pt; border-radius: 3pt; font-size: 10pt; }
+blockquote { border-left: 3px solid #006633; padding-left: 10pt; margin-left: 0; color: #555; }
+@media print { body { margin: 1.5cm; } h1, h2 { page-break-after: avoid; } table { page-break-inside: avoid; } }</style>
+</head>
+<body>
+<h1 id="technical-specification-document">Technical Specification
+Document</h1>
+<h2 id="mla-cost-of-production-cop-tool-redevelopment">MLA Cost of
+Production (COP) Tool — Redevelopment</h2>
+<p><strong>Reference:</strong> MLA-COP-REDEV-2026<br />
+<strong>Author:</strong> Meridian Agricultural Consulting Pty Ltd<br />
+<strong>Version:</strong> 1.0 | April 2026</p>
+<hr />
+<h2 id="architecture-overview">1. Architecture Overview</h2>
+<h3 id="architecture-decisions-summary">1.1 Architecture Decisions
+Summary</h3>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 27%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Choice</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend framework</td>
+<td>Vanilla HTML/CSS/JS (no build step)</td>
+<td>GitHub Pages compatibility, accessibility, offline-first</td>
+</tr>
+<tr>
+<td>Responsive approach</td>
+<td>Mobile-first CSS Grid/Flexbox</td>
+<td>Progressive enhancement, no framework overhead</td>
+</tr>
+<tr>
+<td>Data persistence</td>
+<td>IndexedDB (via idb-keyval) + localStorage fallback</td>
+<td>Structured offline data, cross-tab sync potential</td>
+</tr>
+<tr>
+<td>Charts</td>
+<td>Chart.js 4.x</td>
+<td>Lightweight, canvas-based, accessible</td>
+</tr>
+<tr>
+<td>PDF export</td>
+<td>jsPDF + html2canvas</td>
+<td>Client-side, no server required</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>Google Analytics 4 (gtag.js)</td>
+<td>Industry standard, GDPR compliant</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>GitHub Pages (mini-app subdirectory)</td>
+<td>Zero cost, global CDN, immutable releases</td>
+</tr>
+<tr>
+<td>PWA</td>
+<td>Service Worker + Web App Manifest</td>
+<td>Offline functionality, installable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="file-structure">1.2 File Structure</h3>
+<pre><code>mla-cop-tool/
+├── index.html              # Landing page with tool navigation
+├── app.html                # Main calculator SPA (4-step wizard)
+├── css/
+│   ├── main.css            # Core styles + MLA branding + responsive
+│   └── print.css           # Print-optimised stylesheet
+├── js/
+│   ├── app.js              # SPA router, state management, navigation
+│   ├── trading.js          # Step 1 — livestock reconciliation &amp; trading
+│   ├── expenses.js         # Step 2 — direct expenses &amp; supplements
+│   ├── labour.js           # Step 3 — labour cost entry &amp; allocation
+│   ├── overheads.js        # Step 3 — overhead cost entry &amp; allocation
+│   ├── results.js          # Step 4 — COP calculations &amp; charts
+│   ├── storage.js          # IndexedDB persistence layer
+│   ├── service-worker.js   # Offline caching strategy
+│   ├── import.js           # Scenario import from legacy tool
+│   ├── scenarios.js        # Multi-scenario management
+│   ├── analytics.js        # GA4 integration wrapper
+│   └── pdf-export.js       # PDF generation (jsPDF wrapper)
+├── assets/
+│   ├── mla_logo.png         # MLA logo (170×78px)
+│   └── icons/              # PWA icons (192px, 512px)
+├── case-studies/
+│   ├── index.html          # Case studies landing
+│   ├── southern-beef.html  # Southern Beef case study
+│   ├── prime-lamb.html     # Prime Lamb case study
+│   └── goat.html           # Goat case study
+├── fact-sheet.html         # How to use the COP Calculator
+└── manifest.json           # PWA manifest</code></pre>
+<hr />
+<h2 id="vanilla-javascript-vs-frameworks">2. Vanilla JavaScript vs
+Frameworks</h2>
+<h3 id="why-not-a-framework">2.1 Why Not a Framework?</h3>
+<p>Modern JavaScript frameworks (React, Vue, Angular, Svelte) offer
+compelling developer experiences but introduce significant overhead for
+a tool of this nature:</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Vanilla JS</th>
+<th>React/Vue/Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bundle size (gzipped)</td>
+<td>~0 KB (incremental loading)</td>
+<td>30–150 KB minimum</td>
+</tr>
+<tr>
+<td>Build step required</td>
+<td>No</td>
+<td>Yes (Webpack/Vite/Parcel)</td>
+</tr>
+<tr>
+<td>GitHub Pages compatible</td>
+<td>✅ Yes — static files</td>
+<td>⚠️ Requires workaround</td>
+</tr>
+<tr>
+<td>Offline reliability</td>
+<td>✅ High — no runtime dependencies</td>
+<td>⚠️ Framework must cache fully</td>
+</tr>
+<tr>
+<td>Accessibility control</td>
+<td>✅ Full, direct DOM access</td>
+<td>⚠️ ARIA must be explicitly managed</td>
+</tr>
+<tr>
+<td>Screen reader compatibility</td>
+<td>✅ Native HTML semantics</td>
+<td>⚠️ Framework quirks can break AT</td>
+</tr>
+<tr>
+<td>Long-term maintenance</td>
+<td>✅ No dependency rot</td>
+<td>⚠️ Major version upgrades painful</td>
+</tr>
+<tr>
+<td>Initial load (2G network)</td>
+<td>✅ Fast</td>
+<td>⚠️ JS parsing overhead</td>
+</tr>
+<tr>
+<td>SSR/SEO</td>
+<td>N/A (authenticated tool)</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+<h3 id="accessibility-arguments-for-vanilla-js">2.2 Accessibility
+Arguments for Vanilla JS</h3>
+<p>The MLA COP Tool serves an older demographic of farmers who are more
+likely to use screen readers and assistive technologies. Accessibility
+is a first-class requirement, not an afterthought.</p>
+<ul>
+<li><strong>Native HTML semantics</strong> are the most
+screen-reader-friendly foundation available</li>
+<li><strong>ARIA live regions</strong> can be managed precisely without
+framework abstraction</li>
+<li><strong>Focus management</strong> in multi-step wizards is fully
+controllable</li>
+<li><strong>High contrast modes</strong> work natively with CSS custom
+properties</li>
+<li><strong>Keyboard navigation</strong> is predictable — no hidden
+framework event handling</li>
+</ul>
+<h3 id="offline-arguments-for-vanilla-js">2.3 Offline Arguments for
+Vanilla JS</h3>
+<p>The tool must work in remote areas with intermittent
+connectivity:</p>
+<ul>
+<li><strong>No CDN dependency at runtime</strong> — everything is cached
+locally after first load</li>
+<li><strong>No JavaScript runtime errors</strong> from framework
+hydration failures</li>
+<li><strong>Service Worker caching</strong> is simpler and more reliable
+with static files</li>
+<li><strong>Graceful degradation</strong> is achievable without
+framework error boundaries</li>
+</ul>
+<h3 id="github-pages-compatibility">2.4 GitHub Pages Compatibility</h3>
+<p>GitHub Pages serves static files from a repository subdirectory
+without a build pipeline. This is ideal for a tool intended to be
+portable, auditable, and long-lived. Framework-based SPAs require
+either:</p>
+<ul>
+<li>A build step committed to the repo (complex CI/CD)</li>
+<li>Client-side routing workarounds for deep links (HashRouter,
+etc.)</li>
+<li>The tool lives in the root of a user/org site (name collisions)</li>
+</ul>
+<p>Vanilla HTML/JS avoids all of these constraints.</p>
+<hr />
+<h2 id="data-model-design">3. Data Model Design</h2>
+<h3 id="core-data-schema">3.1 Core Data Schema</h3>
+<p>The data model mirrors the existing tool’s structure while enabling
+multi-scenario and multi-enterprise operation:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Root scenario object</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">id</span><span class="op">:</span> <span class="st">&quot;uuid-v4&quot;</span><span class="op">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">scenarioName</span><span class="op">:</span> <span class="st">&quot;My Farm 2025-26&quot;</span><span class="op">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">lastModified</span><span class="op">:</span> <span class="st">&quot;2026-04-20T02:14:00.000Z&quot;</span><span class="op">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">version</span><span class="op">:</span> <span class="st">&quot;1.0&quot;</span><span class="op">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Enterprise configuration</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">enterprises</span><span class="op">:</span> {</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">cattle</span><span class="op">:</span> { <span class="dt">enabled</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span>  <span class="dt">dsePercent</span><span class="op">:</span> <span class="dv">55</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">&quot;Beef&quot;</span> }<span class="op">,</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">sheep</span><span class="op">:</span>  { <span class="dt">enabled</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span>  <span class="dt">dsePercent</span><span class="op">:</span> <span class="dv">45</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">&quot;Prime Lamb&quot;</span> }<span class="op">,</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">goat</span><span class="op">:</span>   { <span class="dt">enabled</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">dsePercent</span><span class="op">:</span>  <span class="dv">0</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">&quot;Goats&quot;</span> }</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Per-enterprise data (only enabled enterprises are populated)</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">cattle</span><span class="op">:</span> {</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">dressingPercent</span><span class="op">:</span> <span class="dv">53</span><span class="op">,</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">stock</span><span class="op">:</span> [</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      {</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        <span class="dt">class</span><span class="op">:</span> <span class="st">&quot;Cows&quot;</span><span class="op">,</span>          <span class="co">// Display name</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="dt">ageBracket</span><span class="op">:</span> <span class="st">&quot;&gt;2yr&quot;</span><span class="op">,</span>     <span class="co">// Age classification</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="dt">opening</span><span class="op">:</span> <span class="dv">220</span><span class="op">,</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="dt">purchases</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        <span class="dt">naturalIncrease</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="dt">sales</span><span class="op">:</span> <span class="dv">35</span><span class="op">,</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        <span class="dt">deaths</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        <span class="dt">closing</span><span class="op">:</span> <span class="dv">220</span><span class="op">,</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>        <span class="dt">weightOpen</span><span class="op">:</span> <span class="dv">500</span><span class="op">,</span>        <span class="co">// kg/head</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="dt">valueOpen</span><span class="op">:</span> <span class="dv">800</span><span class="op">,</span>         <span class="co">// $/head</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="dt">weightClose</span><span class="op">:</span> <span class="dv">500</span><span class="op">,</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>        <span class="dt">valueClose</span><span class="op">:</span> <span class="dv">800</span><span class="op">,</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        <span class="dt">salesWeight</span><span class="op">:</span> <span class="dv">450</span><span class="op">,</span>       <span class="co">// kg/hd sold</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        <span class="dt">salesPrice</span><span class="op">:</span> <span class="fl">1.50</span><span class="op">,</span>       <span class="co">// $/kg</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        <span class="dt">purchWeight</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        <span class="dt">purchPrice</span><span class="op">:</span> <span class="dv">0</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>      <span class="co">// ... Steers, Heifers, Bulls, Calves, Weaners</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">,</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    <span class="dt">directExpenses</span><span class="op">:</span> {</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>      <span class="dt">herdHealth</span><span class="op">:</span> <span class="dv">8000</span><span class="op">,</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>      <span class="dt">contractors</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>      <span class="dt">transport</span><span class="op">:</span> <span class="dv">800</span><span class="op">,</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>      <span class="dt">sellingCosts</span><span class="op">:</span> <span class="dv">12000</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    }<span class="op">,</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    <span class="dt">supplements</span><span class="op">:</span> {</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>      <span class="dt">homeGrownTonnes</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>      <span class="dt">homeGrownPrice</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>      <span class="dt">purchasedTonnes</span><span class="op">:</span> <span class="fl">7.7</span><span class="op">,</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>      <span class="dt">purchasedPrice</span><span class="op">:</span> <span class="dv">210</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    }<span class="op">,</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="dt">supplementAllocation</span><span class="op">:</span> <span class="dv">100</span>  <span class="co">// % of supplements to this enterprise</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>  <span class="dt">sheep</span><span class="op">:</span> {</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>    <span class="dt">woolIncome</span><span class="op">:</span> <span class="dv">36000</span><span class="op">,</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    <span class="dt">dressingPercent</span><span class="op">:</span> <span class="dv">46</span><span class="op">,</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    <span class="dt">stock</span><span class="op">:</span> [ <span class="co">/* Ewes, Lambs, Rams */</span> ]<span class="op">,</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    <span class="dt">directExpenses</span><span class="op">:</span> {</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>      <span class="dt">flockHealth</span><span class="op">:</span> <span class="dv">8000</span><span class="op">,</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>      <span class="dt">contractors</span><span class="op">:</span> <span class="dv">2200</span><span class="op">,</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>      <span class="dt">transport</span><span class="op">:</span> <span class="dv">220</span><span class="op">,</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>      <span class="dt">sellingCosts</span><span class="op">:</span> <span class="dv">12500</span><span class="op">,</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>      <span class="dt">shearingCrutching</span><span class="op">:</span> <span class="dv">12000</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    }<span class="op">,</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">supplements</span><span class="op">:</span> { <span class="co">/* same structure */</span> }<span class="op">,</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>    <span class="dt">supplementAllocation</span><span class="op">:</span> <span class="dv">45</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>  <span class="dt">goat</span><span class="op">:</span> {</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>    <span class="dt">dressingPercent</span><span class="op">:</span> <span class="dv">38</span><span class="op">,</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>    <span class="dt">isHarvestingOperation</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span>  <span class="co">// Toggle between managed/herding</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>    <span class="dt">stock</span><span class="op">:</span> [ <span class="co">/* Does, Kids, Chevon, Capretto, Wethers, Bucks */</span> ]<span class="op">,</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>    <span class="dt">directExpenses</span><span class="op">:</span> {</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>      <span class="dt">herdHealth</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>      <span class="dt">contractors</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>      <span class="dt">transport</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>      <span class="dt">sellingCosts</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>      <span class="dt">shearingCrutching</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>      <span class="dt">dairyCosts</span><span class="op">:</span> <span class="dv">0</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>    }<span class="op">,</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>    <span class="dt">supplements</span><span class="op">:</span> { <span class="co">/* same structure */</span> }<span class="op">,</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>    <span class="dt">supplementAllocation</span><span class="op">:</span> <span class="dv">0</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>  <span class="dt">labour</span><span class="op">:</span> {</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ownerOperator</span><span class="op">:</span> <span class="dv">70000</span><span class="op">,</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ownerOperatorUnits</span><span class="op">:</span> <span class="fl">1.0</span><span class="op">,</span>    <span class="co">// Full-time equivalents</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>    <span class="dt">familyLabour</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>    <span class="dt">familyLabourUnits</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>    <span class="dt">salariedEmployee</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>    <span class="dt">casualRate</span><span class="op">:</span> <span class="dv">35</span><span class="op">,</span>             <span class="co">// $/hr</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>    <span class="dt">casualHrsPerWeek</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>    <span class="dt">casualWeeksPerYear</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>    <span class="dt">allocation</span><span class="op">:</span> {               <span class="co">// % allocation per enterprise</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>      <span class="dt">cattle</span><span class="op">:</span> <span class="dv">45</span><span class="op">,</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>      <span class="dt">sheep</span><span class="op">:</span> <span class="dv">55</span><span class="op">,</span></span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>      <span class="dt">goat</span><span class="op">:</span> <span class="dv">0</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>  <span class="dt">overheads</span><span class="op">:</span> {</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>    <span class="dt">allocationMethod</span><span class="op">:</span> <span class="st">&quot;dse&quot;</span><span class="op">,</span>    <span class="co">// &quot;dse&quot; | &quot;labour&quot; | &quot;income&quot;</span></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>    <span class="dt">items</span><span class="op">:</span> {</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>      <span class="dt">repairsMaintLand</span><span class="op">:</span> <span class="dv">12000</span><span class="op">,</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>      <span class="dt">repairsMaintPlant</span><span class="op">:</span> <span class="dv">8000</span><span class="op">,</span></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>      <span class="dt">depreciation</span><span class="op">:</span> <span class="dv">10000</span><span class="op">,</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>      <span class="dt">adminExpenses</span><span class="op">:</span> <span class="dv">9000</span><span class="op">,</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>      <span class="dt">electricityGas</span><span class="op">:</span> <span class="dv">8000</span><span class="op">,</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>      <span class="dt">insurance</span><span class="op">:</span> <span class="dv">12000</span><span class="op">,</span></span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>      <span class="dt">pastureCosts</span><span class="op">:</span> <span class="dv">40000</span><span class="op">,</span></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>      <span class="dt">ratesRents</span><span class="op">:</span> <span class="dv">16000</span><span class="op">,</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fuelOil</span><span class="op">:</span> <span class="dv">13000</span></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>    }<span class="op">,</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>    <span class="dt">allocation</span><span class="op">:</span> {               <span class="co">// % allocation (used if method=manual)</span></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>      <span class="dt">cattle</span><span class="op">:</span> <span class="dv">55</span><span class="op">,</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>      <span class="dt">sheep</span><span class="op">:</span> <span class="dv">45</span><span class="op">,</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>      <span class="dt">goat</span><span class="op">:</span> <span class="dv">0</span></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="why-this-data-model">3.2 Why This Data Model?</h3>
+<p><strong>Per-enterprise blocks</strong> mirror the tabbed interface
+users already understand. Each enterprise object is self-contained,
+making it easy to add/remove enterprises and calculate partial COP for
+any subset.</p>
+<p><strong>DSE-based allocation</strong> is preserved exactly from the
+existing tool. The <code>enterprises</code> object drives both the DSE
+percentages and which species tabs are shown.</p>
+<p><strong>Stock array per enterprise</strong> matches the existing
+reconciliation table row-by-row. This ensures calculation continuity and
+makes import from the legacy tool straightforward.</p>
+<p><strong>Labour and overheads at root level</strong> reflect that
+these are shared business costs, allocated to enterprises. This is a
+meaningful distinction from direct enterprise costs.</p>
+<h3 id="state-management">3.3 State Management</h3>
+<p>A lightweight pub/sub state manager (under 100 lines of vanilla JS)
+manages application state:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> store <span class="op">=</span> <span class="fu">createStore</span>(initialState)<span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Subscribe to changes</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>store<span class="op">.</span><span class="fu">subscribe</span>(<span class="st">&#39;cattle.stock&#39;</span><span class="op">,</span> renderCattleTable)<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>store<span class="op">.</span><span class="fu">subscribe</span>(<span class="st">&#39;results&#39;</span><span class="op">,</span> renderResultsChart)<span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Update state (triggers subscribers)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>store<span class="op">.</span><span class="fu">set</span>(<span class="st">&#39;cattle.stock[0].sales&#39;</span><span class="op">,</span> <span class="dv">40</span>)<span class="op">;</span></span></code></pre></div>
+<p>This pattern keeps the codebase organised without a framework, using
+native events and a simple reducer pattern.</p>
+<hr />
+<h2 id="service-worker-strategy-for-offline">4. Service Worker Strategy
+for Offline</h2>
+<h3 id="caching-strategy">4.1 Caching Strategy</h3>
+<p>We use a <strong>Cache-First</strong> strategy for all static assets,
+and a <strong>Network-First</strong> strategy for any remote
+resources:</p>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│ Request Type           │ Caching Strategy               │
+├─────────────────────────────────────────────────────────┤
+│ HTML shells (app.html) │ Cache-first, network update    │
+│ CSS/JS assets          │ Cache-first, immutable         │
+│ Images (logo, icons)   │ Cache-first, immutable         │
+│ External fonts         │ Stale-while-revalidate         │
+│ GA4 beacon             │ No caching (sendBeacon)        │
+└─────────────────────────────────────────────────────────┘</code></pre>
+<h3 id="service-worker-registration">4.2 Service Worker
+Registration</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// In app.js — register SW on load</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="st">&#39;serviceWorker&#39;</span> <span class="kw">in</span> <span class="bu">navigator</span>) {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">navigator</span><span class="op">.</span><span class="at">serviceWorker</span><span class="op">.</span><span class="fu">register</span>(<span class="st">&#39;/mini-apps/mla-cop-tool/sw.js&#39;</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">then</span>(reg <span class="kw">=&gt;</span> <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&#39;SW registered:&#39;</span><span class="op">,</span> reg<span class="op">.</span><span class="at">scope</span>))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">catch</span>(err <span class="kw">=&gt;</span> <span class="bu">console</span><span class="op">.</span><span class="fu">error</span>(<span class="st">&#39;SW registration failed:&#39;</span><span class="op">,</span> err))<span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="offline-shell-app-shell-architecture">4.3 Offline Shell (App
+Shell Architecture)</h3>
+<p>The app shell — the minimal HTML, CSS, and JS needed to render the UI
+— is cached aggressively:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Precache list (in sw.js)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> PRECACHE <span class="op">=</span> [</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;/mini-apps/mla-cop-tool/&#39;</span><span class="op">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;/mini-apps/mla-cop-tool/app.html&#39;</span><span class="op">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;/mini-apps/mla-cop-tool/css/main.css&#39;</span><span class="op">,</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;/mini-apps/mla-cop-tool/css/print.css&#39;</span><span class="op">,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;/mini-apps/mla-cop-tool/js/app.js&#39;</span><span class="op">,</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;/mini-apps/mla-cop-tool/js/storage.js&#39;</span><span class="op">,</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;/mini-apps/mla-cop-tool/assets/mla_logo.png&#39;</span><span class="op">,</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ... all JS modules</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>]<span class="op">;</span></span></code></pre></div>
+<h3 id="background-sync">4.4 Background Sync</h3>
+<p>When users complete calculations offline, their data is saved to
+IndexedDB immediately. A <code>sync</code> event is registered so that
+when connectivity is restored, any pending data can be synchronised
+(future feature — not in initial scope).</p>
+<h3 id="offline-indicator-ui">4.5 Offline Indicator UI</h3>
+<p>A subtle status bar appears when the browser is offline:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> id</span><span class="op">=</span><span class="st">&quot;offline-banner&quot;</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;offline-banner&quot;</span><span class="ot"> hidden</span><span class="dt">&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  📵 You&#39;re offline — your data is saved locally</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div>
+<hr />
+<h2 id="mymla-integration-plan">5. myMLA Integration Plan</h2>
+<h3 id="integration-architecture">5.1 Integration Architecture</h3>
+<p>The myMLA integration follows the Auth0 OIDC protocol documented at
+<code>ssodoc.mla.com.au</code>. Since GitHub Pages cannot host
+server-side code, the integration uses the <strong>Auth0 SPA
+SDK</strong> with PKCE flow.</p>
+<pre><code>┌─────────────────┐     ┌──────────────┐     ┌────────────────┐
+│   COP Tool       │────▶│  Auth0       │────▶│  myMLA API     │
+│ (SPA on GitHub)  │◀────│  Universal Login│◀────│                │
+└─────────────────┘     └──────────────┘     └────────────────┘</code></pre>
+<h3 id="auth0-configuration">5.2 Auth0 Configuration</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">// myMLA Auth0 config (documented per ssodoc.mla.com.au)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> auth0Config <span class="op">=</span> {</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">domain</span><span class="op">:</span> <span class="st">&#39;mla.auth0.com&#39;</span><span class="op">,</span>          <span class="co">// per ssodoc</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">clientId</span><span class="op">:</span> <span class="st">&#39;MLA_COP_TOOL_CLIENT&#39;</span><span class="op">,</span>  <span class="co">// to be provisioned</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">audience</span><span class="op">:</span> <span class="st">&#39;https://api.mla.com.au/cop&#39;</span><span class="op">,</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">scope</span><span class="op">:</span> <span class="st">&#39;openid profile email offline_access&#39;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">// PKCE flow (no client secret needed for SPA)</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> auth0 <span class="op">=</span> <span class="kw">new</span> auth0<span class="op">.</span><span class="fu">WebAuth</span>(auth0Config)<span class="op">;</span></span></code></pre></div>
+<h3 id="auth-flow">5.3 Auth Flow</h3>
+<ol type="1">
+<li><strong>Login:</strong> User clicks “Save to myMLA” → redirects to
+Auth0 Universal Login</li>
+<li><strong>Consent:</strong> User grants permissions (openid, profile,
+email, offline_access)</li>
+<li><strong>Callback:</strong> Auth0 redirects back with authorisation
+code (URL contains <code>code</code>)</li>
+<li><strong>Token exchange:</strong> SPA exchanges code for tokens (ID
+token + access token + refresh token)</li>
+<li><strong>Storage:</strong> Tokens stored in localStorage; refresh
+token enables silent re-authentication</li>
+</ol>
+<h3 id="scopes-used">5.4 Scopes Used</h3>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openid</code></td>
+<td>Standard OIDC identity claim</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>User’s name and basic profile</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>User’s email address</td>
+</tr>
+<tr>
+<td><code>offline_access</code></td>
+<td>Enables refresh tokens for persistent sessions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-integration">5.5 API Integration</h3>
+<p>Once authenticated, the COP tool can call myMLA APIs:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Save scenario to myMLA</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> response <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(<span class="st">&#39;https://api.mla.com.au/v1/cop/scenarios&#39;</span><span class="op">,</span> {</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">method</span><span class="op">:</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">headers</span><span class="op">:</span> {</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;Authorization&#39;</span><span class="op">:</span> <span class="vs">`Bearer </span><span class="sc">${</span>accessToken<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;Content-Type&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">body</span><span class="op">:</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(scenarioData)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<h3 id="deferred-implementation-note">5.6 Deferred Implementation
+Note</h3>
+<p>The myMLA integration <strong>requires</strong>: - An Auth0 client ID
+provisioned by MLA IT - A myMLA developer account for the consulting
+team - API endpoint agreements</p>
+<p>We recommend implementing the full myMLA integration in a
+<strong>Phase 2 enhancement</strong> after initial launch. The tool will
+be fully functional without it, using local storage for scenario
+management.</p>
+<h3 id="account-registry">5.7 Account Registry</h3>
+<p>When a user links their scenario to myMLA, a mapping is stored:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">localScenarioId</span><span class="op">:</span> <span class="st">&quot;uuid&quot;</span><span class="op">,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">myMLAUserId</span><span class="op">:</span> <span class="st">&quot;sub claim from ID token&quot;</span><span class="op">,</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">lastSynced</span><span class="op">:</span> <span class="st">&quot;ISO8601&quot;</span><span class="op">,</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">remoteScenarioId</span><span class="op">:</span> <span class="st">&quot;API-assigned ID&quot;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>This allows users to access their scenarios from any device via
+myMLA.</p>
+<hr />
+<h2 id="google-analytics-4-integration">6. Google Analytics 4
+Integration</h2>
+<h3 id="measurement-approach">6.1 Measurement Approach</h3>
+<p>GA4 is integrated via <code>gtag.js</code> with events specific to
+the COP Calculator workflow:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Global config</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">window</span><span class="op">.</span><span class="at">dataLayer</span> <span class="op">=</span> <span class="bu">window</span><span class="op">.</span><span class="at">dataLayer</span> <span class="op">||</span> []<span class="op">;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">gtag</span>(){dataLayer<span class="op">.</span><span class="fu">push</span>(<span class="kw">arguments</span>)<span class="op">;</span>}</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">gtag</span>(<span class="st">&#39;js&#39;</span><span class="op">,</span> <span class="kw">new</span> <span class="bu">Date</span>())<span class="op">;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">gtag</span>(<span class="st">&#39;config&#39;</span><span class="op">,</span> <span class="st">&#39;G-XXXXXXXXXX&#39;</span><span class="op">,</span> {</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;cookie_flags&#39;</span><span class="op">:</span> <span class="st">&#39;SameSite=None;Secure&#39;</span><span class="op">,</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;transport_type&#39;</span><span class="op">:</span> <span class="st">&#39;beacon&#39;</span>  <span class="co">// Don&#39;t block navigation on analytics</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<h3 id="events-tracked">6.2 Events Tracked</h3>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 28%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Event Name</th>
+<th>Trigger</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>step_started</code></td>
+<td>User begins a new step</td>
+<td><code>step_number</code>, <code>species</code></td>
+</tr>
+<tr>
+<td><code>stock_row_added</code></td>
+<td>User adds a stock class row</td>
+<td><code>species</code>, <code>stock_class</code></td>
+</tr>
+<tr>
+<td><code>calculation_completed</code></td>
+<td>Results screen loaded</td>
+<td><code>species</code>, <code>cop_lwt</code>, <code>cop_dwt</code>,
+<code>margin</code></td>
+</tr>
+<tr>
+<td><code>scenario_saved</code></td>
+<td>User saves scenario</td>
+<td><code>storage_method</code> (local/Drive/myMLA)</td>
+</tr>
+<tr>
+<td><code>scenario_loaded</code></td>
+<td>User loads existing scenario</td>
+<td><code>source</code></td>
+</tr>
+<tr>
+<td><code>benchmark_viewed</code></td>
+<td>User views benchmark comparison</td>
+<td><code>species</code></td>
+</tr>
+<tr>
+<td><code>export_pdf</code></td>
+<td>User exports PDF</td>
+<td><code>species</code>, <code>step_count</code></td>
+</tr>
+<tr>
+<td><code>fact_sheet_viewed</code></td>
+<td>Fact sheet page loaded</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>case_study_viewed</code></td>
+<td>Case study page loaded</td>
+<td><code>case_study_type</code></td>
+</tr>
+<tr>
+<td><code>error_encountered</code></td>
+<td>Calculation error or validation failure</td>
+<td><code>error_type</code>, <code>step</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="privacy-and-consent">6.3 Privacy and Consent</h3>
+<ul>
+<li><strong>No personal data</strong> is sent to GA4 — only anonymous
+event data</li>
+<li><strong>IP anonymisation</strong> is enabled
+(<code>anonymize_ip: true</code>)</li>
+<li><strong>Cookie consent</strong> is managed via a lightweight banner
+(required in Australia under Privacy Act)</li>
+<li><strong>Opt-out</strong> is available via <code>ga-optout</code>
+parameter in localStorage</li>
+</ul>
+<h3 id="ga4-vs-other-options">6.4 GA4 vs Other Options</h3>
+<table>
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 27%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GA4</td>
+<td>MLA standard, free, familiar</td>
+<td>Privacy concerns, Google dependency</td>
+</tr>
+<tr>
+<td>Matomo</td>
+<td>Self-hosted option, privacy-respecting</td>
+<td>Requires server</td>
+</tr>
+<tr>
+<td>Plausible</td>
+<td>Privacy-first, lightweight</td>
+<td>Limited agricultural sector use</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation:</strong> Use GA4 as MLA’s standard. Plausible
+can be added as a secondary dashboard for privacy-conscious users in a
+future enhancement.</p>
+<hr />
+<h2 id="responsive-design-strategy">7. Responsive Design Strategy</h2>
+<h3 id="mobile-first-approach">7.1 Mobile-First Approach</h3>
+<p>CSS is written for mobile screens first, with progressive enhancement
+for larger viewports:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Mobile default (320px and up) */</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.cattle-grid</span> {</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">display</span><span class="ch">:</span> <span class="dv">grid</span><span class="op">;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">fr</span><span class="op">;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">gap</span><span class="ch">:</span> <span class="dv">0.5</span><span class="dt">rem</span><span class="op">;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">/* Tablet (768px and up) */</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">min-width</span><span class="ch">:</span> <span class="dv">768</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.cattle-grid</span> {</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="fu">repeat(</span><span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="dt">fr</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">/* Desktop (1024px and up) */</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">min-width</span><span class="ch">:</span> <span class="dv">1024</span><span class="dt">px</span><span class="fu">)</span> {</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.cattle-grid</span> {</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">grid-template-columns</span><span class="ch">:</span> <span class="fu">repeat(</span><span class="dv">4</span><span class="op">,</span> <span class="dv">1</span><span class="dt">fr</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.app-shell</span> {</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">max-width</span><span class="ch">:</span> <span class="dv">1200</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">margin</span><span class="ch">:</span> <span class="dv">0</span> <span class="bu">auto</span><span class="op">;</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="touch-friendly-targets">7.2 Touch-Friendly Targets</h3>
+<p>All interactive elements meet minimum touch target sizes (44×44px per
+WCAG 2.1):</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>input<span class="ex">[</span><span class="ss">type</span><span class="op">=</span><span class="st">&quot;number&quot;</span><span class="ex">]</span><span class="op">,</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>button<span class="op">,</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>select {</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">min-height</span><span class="ch">:</span> <span class="dv">44</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">min-width</span><span class="ch">:</span> <span class="dv">44</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">padding</span><span class="ch">:</span> <span class="dv">0.75</span><span class="dt">rem</span><span class="op">;</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="species-tabs">7.3 Species Tabs</h3>
+<p>On mobile, species tabs become a full-width dropdown or a scrollable
+horizontal tab bar:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Mobile: scrollable tabs */</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.species-tabs</span> {</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">overflow-x</span><span class="ch">:</span> <span class="bu">auto</span><span class="op">;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">white-space</span><span class="ch">:</span> <span class="dv">nowrap</span><span class="op">;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">-webkit-overflow-scrolling</span><span class="ch">:</span> <span class="dv">touch</span><span class="op">;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">scroll-snap-type</span><span class="ch">:</span> <span class="dv">x mandatory</span><span class="op">;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">.species-tab</span> {</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">scroll-snap-align</span><span class="ch">:</span> <span class="dv">start</span><span class="op">;</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">flex-shrink</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">padding</span><span class="ch">:</span> <span class="dv">0.75</span><span class="dt">rem</span> <span class="dv">1.5</span><span class="dt">rem</span><span class="op">;</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="wizard-step-navigation">7.4 Wizard Step Navigation</h3>
+<p>The 4-step wizard uses a persistent bottom navigation on mobile and a
+top progress bar on desktop:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Mobile: fixed bottom nav --&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">nav</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;step-nav-mobile&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> data-step</span><span class="op">=</span><span class="st">&quot;1&quot;</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;active&quot;</span><span class="dt">&gt;</span>1. Trading<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> data-step</span><span class="op">=</span><span class="st">&quot;2&quot;</span><span class="dt">&gt;</span>2. Expenses<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> data-step</span><span class="op">=</span><span class="st">&quot;3&quot;</span><span class="dt">&gt;</span>3. Labour<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> data-step</span><span class="op">=</span><span class="st">&quot;4&quot;</span><span class="dt">&gt;</span>4. Results<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span></code></pre></div>
+<hr />
+<h2 id="accessibility-compliance-wcag-2.1-aa">8. Accessibility
+Compliance (WCAG 2.1 AA)</h2>
+<h3 id="accessibility-features">8.1 Accessibility Features</h3>
+<table>
+<colgroup>
+<col style="width: 51%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>WCAG Criterion</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1.1 Non-text content</td>
+<td>All images have descriptive alt text; icons have aria-labels</td>
+</tr>
+<tr>
+<td>1.3.1 Info and relationships</td>
+<td>Semantic HTML; <code>&lt;table&gt;</code> for reconciliation;
+<code>&lt;fieldset&gt;</code> for form groups</td>
+</tr>
+<tr>
+<td>1.3.2 Meaningful sequence</td>
+<td>DOM order reflects reading order; no CSS-only reordering</td>
+</tr>
+<tr>
+<td>1.4.1 Use of colour</td>
+<td>Colour is never the only indicator; icons + text accompany
+colour</td>
+</tr>
+<tr>
+<td>1.4.3 Contrast minimum</td>
+<td>All text meets 4.5:1 contrast ratio; large text 3:1</td>
+</tr>
+<tr>
+<td>1.4.4 Resize text</td>
+<td>Text scales to 200% without loss of content</td>
+</tr>
+<tr>
+<td>1.4.10 Reflow</td>
+<td>No horizontal scrolling at 320px width (reflow, no horizontal
+scroll)</td>
+</tr>
+<tr>
+<td>1.4.11 Non-text contrast</td>
+<td>UI components have 3:1 contrast against background</td>
+</tr>
+<tr>
+<td>2.1.1 Keyboard</td>
+<td>All functionality keyboard accessible; logical tab order</td>
+</tr>
+<tr>
+<td>2.4.1 Bypass blocks</td>
+<td>Skip-to-content link; landmark regions (<code>&lt;nav&gt;</code>,
+<code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>)</td>
+</tr>
+<tr>
+<td>2.4.3 Focus order</td>
+<td>Tab order follows visual/logical flow</td>
+</tr>
+<tr>
+<td>2.4.7 Focus visible</td>
+<td>Visible focus indicator (2px solid outline, high contrast)</td>
+</tr>
+<tr>
+<td>3.1.1 Language of page</td>
+<td><code>&lt;html lang=&quot;en-AU&quot;&gt;</code></td>
+</tr>
+<tr>
+<td>3.2.2 On input</td>
+<td>No unexpected context changes on user input</td>
+</tr>
+<tr>
+<td>3.3.1 Error identification</td>
+<td>Inline errors identified by text, not just colour</td>
+</tr>
+<tr>
+<td>3.3.2 Labels or instructions</td>
+<td>All inputs have visible labels; field-level help text</td>
+</tr>
+<tr>
+<td>4.1.2 Name, role, value</td>
+<td>All custom widgets have ARIA roles, names, and states</td>
+</tr>
+</tbody>
+</table>
+<h3 id="screen-reader-testing">8.2 Screen Reader Testing</h3>
+<p>The tool will be tested with: - <strong>NVDA</strong> (Windows, free)
+- <strong>VoiceOver</strong> (macOS/iOS, built-in) -
+<strong>JAWS</strong> (Windows, industry standard)</p>
+<h3 id="aria-live-regions">8.3 ARIA Live Regions</h3>
+<p>Dynamic content (calculation results, error messages, benchmark bars)
+uses ARIA live regions:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> aria-live</span><span class="op">=</span><span class="st">&quot;polite&quot;</span><span class="ot"> aria-atomic</span><span class="op">=</span><span class="st">&quot;true&quot;</span><span class="ot"> id</span><span class="op">=</span><span class="st">&quot;results-summary&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">&lt;!-- Results content injected here --&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> aria-live</span><span class="op">=</span><span class="st">&quot;assertive&quot;</span><span class="ot"> id</span><span class="op">=</span><span class="st">&quot;error-region&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">&lt;!-- Errors announced immediately --&gt;</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div>
+<h3 id="data-table-accessibility">8.4 Data Table Accessibility</h3>
+<p>The stock reconciliation tables are marked up accessibly:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">table</span><span class="ot"> role</span><span class="op">=</span><span class="st">&quot;grid&quot;</span><span class="ot"> aria-label</span><span class="op">=</span><span class="st">&quot;Cattle stock reconciliation&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">thead</span><span class="dt">&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">th</span><span class="ot"> scope</span><span class="op">=</span><span class="st">&quot;col&quot;</span><span class="ot"> abbr</span><span class="op">=</span><span class="st">&quot;Stock class&quot;</span><span class="dt">&gt;</span>Stock Class<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">th</span><span class="ot"> scope</span><span class="op">=</span><span class="st">&quot;col&quot;</span><span class="dt">&gt;</span>Opening<span class="dt">&lt;/</span><span class="kw">th</span><span class="dt">&gt;</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>      <span class="co">&lt;!-- ... --&gt;</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">tr</span><span class="dt">&gt;</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">thead</span><span class="dt">&gt;</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">tbody</span><span class="dt">&gt;</span><span class="co">&lt;!-- ... --&gt;</span><span class="dt">&lt;/</span><span class="kw">tbody</span><span class="dt">&gt;</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">table</span><span class="dt">&gt;</span></span></code></pre></div>
+<hr />
+<h2 id="performance-targets">9. Performance Targets</h2>
+<h3 id="performance-metrics">9.1 Performance Metrics</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+<th>Measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First Contentful Paint (FCP)</td>
+<td>&lt; 1.5s</td>
+<td>Lighthouse</td>
+</tr>
+<tr>
+<td>Largest Contentful Paint (LCP)</td>
+<td>&lt; 2.5s</td>
+<td>Lighthouse</td>
+</tr>
+<tr>
+<td>Time to Interactive (TTI)</td>
+<td>&lt; 3.0s</td>
+<td>Lighthouse</td>
+</tr>
+<tr>
+<td>Cumulative Layout Shift (CLS)</td>
+<td>&lt; 0.1</td>
+<td>Lighthouse</td>
+</tr>
+<tr>
+<td>First Input Delay (FID)</td>
+<td>&lt; 100ms</td>
+<td>Lighthouse</td>
+</tr>
+<tr>
+<td>Total page weight (initial load)</td>
+<td>&lt; 500 KB</td>
+<td>DevTools</td>
+</tr>
+<tr>
+<td>Service Worker cache hit rate</td>
+<td>&gt; 95%</td>
+<td>SW analytics</td>
+</tr>
+</tbody>
+</table>
+<h3 id="optimisation-techniques">9.2 Optimisation Techniques</h3>
+<ul>
+<li><strong>Incremental CSS/JS loading</strong> — only load modules for
+the current step</li>
+<li><strong>Font subsetting</strong> — use system fonts as fallback to
+avoid web font download</li>
+<li><strong>Image optimisation</strong> — MLA logo served as WebP with
+PNG fallback</li>
+<li><strong>Lazy loading</strong> — case study content loaded on
+demand</li>
+<li><strong>Debounced calculations</strong> — input changes debounced
+300ms before recalculating</li>
+<li><strong>RequestAnimationFrame</strong> — chart updates batched to
+animation frames</li>
+</ul>
+<h3 id="progressive-loading">9.3 Progressive Loading</h3>
+<div class="sourceCode" id="cb19"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Step modules loaded progressively --&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Load step 1 JS immediately</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">loadModule</span>(<span class="st">&#39;trading.js&#39;</span>)<span class="op">.</span><span class="fu">then</span>(() <span class="kw">=&gt;</span> <span class="fu">initTrading</span>())<span class="op">;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Load remaining steps in background</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  [<span class="st">&#39;expenses.js&#39;</span><span class="op">,</span> <span class="st">&#39;labour.js&#39;</span><span class="op">,</span> <span class="st">&#39;overheads.js&#39;</span><span class="op">,</span> <span class="st">&#39;results.js&#39;</span>]</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">forEach</span>(src <span class="kw">=&gt;</span> <span class="fu">prefetchScript</span>(src))<span class="op">;</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div>
+<hr />
+<h2 id="security-considerations">10. Security Considerations</h2>
+<h3 id="client-side-security">10.1 Client-Side Security</h3>
+<p>Since this is a client-side SPA with no server-side component,
+security considerations are focused on:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XSS via user input</td>
+<td>All user input escaped before rendering; CSP header implemented</td>
+</tr>
+<tr>
+<td>localStorage data exposure</td>
+<td>No sensitive data stored; financial data only</td>
+</tr>
+<tr>
+<td>Scenario data injection</td>
+<td>Input validation on all numeric fields; type coercion prevented</td>
+</tr>
+<tr>
+<td>CDN compromise</td>
+<td>All external resources (Chart.js, jsPDF) pinned to specific
+versions</td>
+</tr>
+<tr>
+<td>Auth token theft</td>
+<td>Tokens stored in memory where possible; short expiry on access
+tokens</td>
+</tr>
+<tr>
+<td>CSRF</td>
+<td>Not applicable (no server-side state)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="content-security-policy">10.2 Content Security Policy</h3>
+<p>A strict CSP is applied via a <code>&lt;meta&gt;</code> tag:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> http-equiv</span><span class="op">=</span><span class="st">&quot;Content-Security-Policy&quot;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ot">  default-src </span><span class="er">&#39;</span><span class="ot">self</span><span class="er">&#39;;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="ot">  script-src </span><span class="er">&#39;</span><span class="ot">self</span><span class="er">&#39;</span><span class="ot"> https:</span><span class="er">//</span><span class="ot">cdn.jsdelivr.net https:</span><span class="er">//</span><span class="ot">www.googletagmanager.com </span><span class="er">&#39;</span><span class="ot">unsafe-inline</span><span class="er">&#39;;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="ot">  style-src </span><span class="er">&#39;</span><span class="ot">self</span><span class="er">&#39;</span><span class="ot"> </span><span class="er">&#39;</span><span class="ot">unsafe-inline</span><span class="er">&#39;;</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="ot">  img-src </span><span class="er">&#39;</span><span class="ot">self</span><span class="er">&#39;</span><span class="ot"> data: https:</span><span class="er">//</span><span class="ot">www.mla.com.au</span><span class="er">;</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="ot">  connect-src </span><span class="er">&#39;</span><span class="ot">self</span><span class="er">&#39;</span><span class="ot"> https:</span><span class="er">//</span><span class="ot">analytics.google.com https:</span><span class="er">//</span><span class="ot">mla.auth0.com</span><span class="er">;</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="ot">  font-src </span><span class="er">&#39;</span><span class="ot">self</span><span class="er">&#39;;</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="er">&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<h3 id="github-pages-security">10.3 GitHub Pages Security</h3>
+<ul>
+<li><strong>HTTPS enforced</strong> by GitHub Pages</li>
+<li><strong>Subresource integrity</strong> for CDN resources (SRI
+hashes)</li>
+<li><strong>No server-side code</strong> — no server
+vulnerabilities</li>
+<li><strong>Immutable releases</strong> — each version tagged and
+archived</li>
+</ul>
+<h3 id="third-party-libraries-security-audit">10.4 Third-Party Libraries
+— Security Audit</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Version</th>
+<th>Purpose</th>
+<th>Audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chart.js</td>
+<td>4.4.1</td>
+<td>Charts</td>
+<td>npm audit, no known vulnerabilities</td>
+</tr>
+<tr>
+<td>jsPDF</td>
+<td>2.5.1</td>
+<td>PDF export</td>
+<td>npm audit, no known vulnerabilities</td>
+</tr>
+<tr>
+<td>idb-keyval</td>
+<td>6.2.1</td>
+<td>IndexedDB wrapper</td>
+<td>No dependencies, audited</td>
+</tr>
+<tr>
+<td>uuid</td>
+<td>9.0.0</td>
+<td>UUID generation</td>
+<td>No known vulnerabilities</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="deployment-architecture">11. Deployment Architecture</h2>
+<h3 id="github-pages-setup">11.1 GitHub Pages Setup</h3>
+<pre><code>Repository: github.com/wine-claw/mini-apps
+Branch: gh-pages
+Subdirectory: /mla-cop-tool/
+URL: https://wine-claw.github.io/mini-apps/mla-cop-tool/</code></pre>
+<h3 id="deployment-process">11.2 Deployment Process</h3>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Development</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">-b</span> feature/new-feature</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ... make changes ...</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin feature/new-feature</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Create PR → review → merge to main</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="co"># GitHub Actions (on merge to main)</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Run tests (calculation accuracy, accessibility)</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Build (no build step needed, just validation)</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Deploy to gh-pages branch</span></span></code></pre></div>
+<h3 id="environment-configuration">11.3 Environment Configuration</h3>
+<div class="sourceCode" id="cb23"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">// js/config.js</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> CONFIG <span class="op">=</span> {</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">analyticsId</span><span class="op">:</span> <span class="st">&#39;G-XXXXXXXXXX&#39;</span><span class="op">,</span>     <span class="co">// GA4 measurement ID</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">auth0Domain</span><span class="op">:</span> <span class="st">&#39;mla.auth0.com&#39;</span><span class="op">,</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">auth0ClientId</span><span class="op">:</span> <span class="st">&#39;MLA_COP_TOOL&#39;</span><span class="op">,</span>   <span class="co">// To be provided</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">apiBaseUrl</span><span class="op">:</span> <span class="st">&#39;https://api.mla.com.au/v1&#39;</span><span class="op">,</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">copBenchmarks</span><span class="op">:</span> {</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">cattle</span><span class="op">:</span> { <span class="dt">avg</span><span class="op">:</span> <span class="fl">1.77</span><span class="op">,</span> <span class="dt">top20</span><span class="op">:</span> <span class="fl">1.40</span><span class="op">,</span> <span class="dt">unit</span><span class="op">:</span> <span class="st">&#39;$/kg lwt&#39;</span> }<span class="op">,</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">sheep</span><span class="op">:</span>  { <span class="dt">avg</span><span class="op">:</span> <span class="fl">3.21</span><span class="op">,</span> <span class="dt">top20</span><span class="op">:</span> <span class="fl">2.50</span><span class="op">,</span> <span class="dt">unit</span><span class="op">:</span> <span class="st">&#39;$/kg dwt&#39;</span> }<span class="op">,</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">goat</span><span class="op">:</span>   { <span class="dt">avg</span><span class="op">:</span> <span class="fl">2.00</span><span class="op">,</span> <span class="dt">top20</span><span class="op">:</span> <span class="fl">1.50</span><span class="op">,</span> <span class="dt">unit</span><span class="op">:</span> <span class="st">&#39;$/kg dwt&#39;</span> }</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div>
+<hr />
+<p><em>Document prepared by Meridian Agricultural Consulting Pty
+Ltd</em><br />
+<em>For MLA COP Tool Redevelopment Project — April 2026</em></p>
+</body>
+</html>

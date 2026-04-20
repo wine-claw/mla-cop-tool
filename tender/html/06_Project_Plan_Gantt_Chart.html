@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>06_Project_Plan_Gantt_Chart</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; margin: 2cm; color: #333; }
+h1 { color: #006633; border-bottom: 2px solid #006633; padding-bottom: 4pt; }
+h2 { color: #006633; margin-top: 18pt; }
+h3 { color: #1E9368; }
+table { border-collapse: collapse; width: 100%; margin: 10pt 0; }
+th { background: #A5D0BF; padding: 6pt 8pt; text-align: left; font-weight: bold; }
+td { border: 1px solid #ccc; padding: 6pt 8pt; }
+tr:nth-child(even) { background: #f9f9f9; }
+code { background: #f4f4f4; padding: 2pt 4pt; border-radius: 3pt; font-size: 10pt; }
+blockquote { border-left: 3px solid #006633; padding-left: 10pt; margin-left: 0; color: #555; }
+@media print { body { margin: 1.5cm; } h1, h2 { page-break-after: avoid; } table { page-break-inside: avoid; } }</style>
+</head>
+<body>
+<h1 id="project-plan-gantt-chart">Project Plan &amp; Gantt Chart</h1>
+<h2 id="mla-cost-of-production-tool-redevelopment">MLA Cost of
+Production Tool — Redevelopment</h2>
+<p><strong>Reference:</strong> MLA-COP-REDEV-2026<br />
+<strong>Prepared by:</strong> Meridian Agricultural Consulting Pty
+Ltd<br />
+<strong>Date:</strong> April 2026<br />
+<strong>Project Duration:</strong> 17 Weeks (~4 Months)</p>
+<hr />
+<h2 id="project-overview">1. Project Overview</h2>
+<h3 id="objectives">1.1 Objectives</h3>
+<ol type="1">
+<li>Redevelop the MLA Cost of Production (COP) Calculator as a modern,
+responsive single-page web application</li>
+<li>Improve accessibility, offline functionality, and cross-device
+compatibility</li>
+<li>Update benchmark data and create three new case studies (beef,
+sheep, goat)</li>
+<li>Launch on GitHub Pages as a mini-app</li>
+<li>Document myMLA integration for future implementation</li>
+</ol>
+<h3 id="success-criteria">1.2 Success Criteria</h3>
+<table>
+<colgroup>
+<col style="width: 57%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 4 calculation steps functional</td>
+<td>100% match to legacy tool</td>
+</tr>
+<tr>
+<td>Responsive on mobile, tablet, desktop</td>
+<td>WCAG 2.1 AA compliant</td>
+</tr>
+<tr>
+<td>Offline functionality</td>
+<td>Works without internet after first load</td>
+</tr>
+<tr>
+<td>GA4 analytics integrated</td>
+<td>Events firing on all key user actions</td>
+</tr>
+<tr>
+<td>Benchmark data current</td>
+<td>2024–25 data from ABARES/RCS FarmEye</td>
+</tr>
+<tr>
+<td>Case studies complete</td>
+<td>1 per species, full input/output data</td>
+</tr>
+<tr>
+<td>Launch on GitHub Pages</td>
+<td><code>wine-claw.github.io/mini-apps/mla-cop-tool/</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="project-phases-and-work-packages">2. Project Phases and Work
+Packages</h2>
+<h3 id="phase-1-research-cop-averages-update-weeks-14">Phase 1: Research
+&amp; COP Averages Update — Weeks 1–4</h3>
+<p><strong>Objective:</strong> Compile current benchmark data and create
+new case studies.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 33%" />
+<col style="width: 17%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Week</th>
+<th>Work Package</th>
+<th>Tasks</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Project kickoff</td>
+<td>Contract signed, team briefed, SharePoint access established,
+stakeholder intro calls</td>
+<td>Project charter, communication plan</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Literature review</td>
+<td>ABARES reports, RCS FarmEye data, MLA publications, academic
+literature, goat industry data</td>
+<td>Annotated bibliography</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Benchmark data compilation</td>
+<td>Extract COP figures by species/region, calculate averages, identify
+gaps</td>
+<td>Draft benchmark table</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Regional variation analysis</td>
+<td>Map NLUS zones to COP data, document regional differences</td>
+<td>Regional variation report</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Annual update methodology</td>
+<td>Design process for future annual benchmark refresh</td>
+<td>Benchmark update procedure</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Southern Beef case study</td>
+<td>Complete farm profile, trading details, expenses, labour/overheads,
+results</td>
+<td>Draft CS-1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Prime Lamb case study</td>
+<td>Complete farm profile, trading details, expenses, labour/overheads,
+results</td>
+<td>Draft CS-2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Goat case study</td>
+<td>Complete farm profile, trading details, expenses, labour/overheads,
+results</td>
+<td>Draft CS-3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Phase 1 review</td>
+<td>Internal QA of all deliverables, MLA sign-off</td>
+<td>Phase 1 completion report</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase 1 Milestone (M2): Research Complete</strong> — End of
+Week 4</p>
+<h3 id="phase-2-tool-development-weeks-512">Phase 2: Tool Development —
+Weeks 5–12</h3>
+<p><strong>Objective:</strong> Build the complete COP Calculator
+SPA.</p>
+<h4 id="sprint-1-core-architecture-weeks-56">Sprint 1: Core Architecture
+(Weeks 5–6)</h4>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Task</th>
+<th>Description</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1.1</td>
+<td>Project scaffolding</td>
+<td>GitHub repo, branches, file structure, README</td>
+</tr>
+<tr>
+<td>S1.2</td>
+<td>HTML shell — index.html</td>
+<td>Landing page with MLA branding, navigation</td>
+</tr>
+<tr>
+<td>S1.3</td>
+<td>HTML shell — app.html</td>
+<td>SPA shell with step navigation, species tabs</td>
+</tr>
+<tr>
+<td>S1.4</td>
+<td>CSS design system</td>
+<td>MLA colours, typography, responsive grid, utility classes</td>
+</tr>
+<tr>
+<td>S1.5</td>
+<td>Print CSS</td>
+<td><span class="citation" data-cites="media">@media</span> print
+styles, A4-optimised layout</td>
+</tr>
+<tr>
+<td>S1.6</td>
+<td>PWA manifest</td>
+<td>manifest.json with app icons, theme colours</td>
+</tr>
+<tr>
+<td>S1.7</td>
+<td>Service worker shell</td>
+<td>sw.js with precache list, cache-first strategy</td>
+</tr>
+<tr>
+<td>S1.8</td>
+<td>IndexedDB storage layer</td>
+<td>storage.js with CRUD operations, schema v1</td>
+</tr>
+</tbody>
+</table>
+<h4 id="sprint-2-steps-1-2-trading-expenses-weeks-78">Sprint 2: Steps 1
+&amp; 2 — Trading &amp; Expenses (Weeks 7–8)</h4>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Task</th>
+<th>Description</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S2.1</td>
+<td>Stock reconciliation tables</td>
+<td>Dynamic tables per species, add/remove rows</td>
+</tr>
+<tr>
+<td>S2.2</td>
+<td>Sales/purchase entry</td>
+<td>Inline editing, live weight/value calculations</td>
+</tr>
+<tr>
+<td>S2.3</td>
+<td>Inventory value tracking</td>
+<td>Opening/closing values, change in inventory calc</td>
+</tr>
+<tr>
+<td>S2.4</td>
+<td>Wool income (sheep)</td>
+<td>Wool sales entry</td>
+</tr>
+<tr>
+<td>S2.5</td>
+<td>Direct expenses forms</td>
+<td>Per-species expense entry, GST-free note</td>
+</tr>
+<tr>
+<td>S2.6</td>
+<td>Supplement expense forms</td>
+<td>Home-grown/purchased, tonnes/price, DSE allocation</td>
+</tr>
+<tr>
+<td>S2.7</td>
+<td>Validation &amp; error handling</td>
+<td>Inline errors, required fields, reconciliation check</td>
+</tr>
+<tr>
+<td>S2.8</td>
+<td>Step navigation</td>
+<td>Progress indicator, next/back buttons</td>
+</tr>
+</tbody>
+</table>
+<h4 id="sprint-3-steps-3-4-labour-overheads-results-weeks-910">Sprint 3:
+Steps 3 &amp; 4 — Labour, Overheads &amp; Results (Weeks 9–10)</h4>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Description</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3.1</td>
+<td>Labour cost entry</td>
+<td>Owner-operator, family, salaried, casual</td>
+</tr>
+<tr>
+<td>S3.2</td>
+<td>Labour allocation</td>
+<td>DSE/labour/income basis toggle, % sliders</td>
+</tr>
+<tr>
+<td>S3.3</td>
+<td>Overhead cost entry</td>
+<td>All 9 overhead categories</td>
+</tr>
+<tr>
+<td>S3.4</td>
+<td>Overhead allocation</td>
+<td>Same basis toggle as labour</td>
+</tr>
+<tr>
+<td>S3.5</td>
+<td>COP calculation engine</td>
+<td>Core formulas per SPEC.md</td>
+</tr>
+<tr>
+<td>S3.6</td>
+<td>Results screen</td>
+<td>Income/expense breakdown, COP $/kg lwt/dwt</td>
+</tr>
+<tr>
+<td>S3.7</td>
+<td>Benchmark comparison bars</td>
+<td>Visual bars with colour coding</td>
+</tr>
+<tr>
+<td>S3.8</td>
+<td>Chart.js integration</td>
+<td>Bar chart for income vs COP</td>
+</tr>
+</tbody>
+</table>
+<h4 id="sprint-4-enhanced-features-weeks-1112">Sprint 4: Enhanced
+Features (Weeks 11–12)</h4>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Task</th>
+<th>Description</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S4.1</td>
+<td>Scenario management</td>
+<td>Save/load/delete scenarios, scenario list</td>
+</tr>
+<tr>
+<td>S4.2</td>
+<td>Year-to-year comparison</td>
+<td>Side-by-side comparison view</td>
+</tr>
+<tr>
+<td>S4.3</td>
+<td>Legacy import</td>
+<td>Parse old tool URL/LocalStorage format, import to new</td>
+</tr>
+<tr>
+<td>S4.4</td>
+<td>PDF export</td>
+<td>jsPDF integration, formatted output</td>
+</tr>
+<tr>
+<td>S4.5</td>
+<td>Case studies pages</td>
+<td>3 HTML pages with full data</td>
+</tr>
+<tr>
+<td>S4.6</td>
+<td>Fact sheet page</td>
+<td>How-to guide in printable format</td>
+</tr>
+<tr>
+<td>S4.7</td>
+<td>GA4 analytics integration</td>
+<td>gtag.js, all event tracking</td>
+</tr>
+<tr>
+<td>S4.8</td>
+<td>Offline indicator UI</td>
+<td>Banner, sync status</td>
+</tr>
+<tr>
+<td>S4.9</td>
+<td>myMLA integration planning</td>
+<td>Auth0 config documented, deferred impl.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase 2 Milestone (M3): Core Development Complete</strong> —
+End of Week 9<br />
+<strong>Phase 2 Milestone (M4): Feature Complete</strong> — End of Week
+12</p>
+<h3 id="phase-3-testing-qa-weeks-1315">Phase 3: Testing &amp; QA — Weeks
+13–15</h3>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 33%" />
+<col style="width: 17%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Week</th>
+<th>Work Package</th>
+<th>Tasks</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td>Test plan</td>
+<td>Review all requirements, map to test cases, define pass
+criteria</td>
+<td>Test plan document</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Calculation accuracy</td>
+<td>Verify all 4 steps match legacy tool outputs on all 3 species</td>
+<td>Calculation verification report</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Cross-browser testing</td>
+<td>Chrome, Firefox, Safari, Edge — Windows, macOS</td>
+<td>Browser test matrix</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Cross-device testing</td>
+<td>iPhone, iPad, Android phone, Android tablet, desktop</td>
+<td>Device test matrix</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Offline testing</td>
+<td>Airplane mode, service worker cache, IndexedDB data persistence</td>
+<td>Offline test report</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Accessibility audit</td>
+<td>WCAG 2.1 AA checklist, screen reader testing (VoiceOver/NVDA)</td>
+<td>Accessibility report</td>
+</tr>
+<tr>
+<td>15</td>
+<td>User acceptance testing</td>
+<td>5 producer reference group members test full workflow</td>
+<td>UAT sign-off</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Bug fixes</td>
+<td>Resolve all P1/P2 bugs from testing</td>
+<td>Fixed build</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Final QA</td>
+<td>Full regression test, final build</td>
+<td>QA sign-off certificate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase 3 Milestone (M5): QA Sign-off</strong> — End of Week
+15</p>
+<h3 id="phase-4-documentation-launch-weeks-1617">Phase 4: Documentation
+&amp; Launch — Weeks 16–17</h3>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 33%" />
+<col style="width: 17%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Week</th>
+<th>Work Package</th>
+<th>Tasks</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>Technical documentation</td>
+<td>Architecture, API design, deployment procedure</td>
+<td>Tech docs</td>
+</tr>
+<tr>
+<td>16</td>
+<td>User guide update</td>
+<td>Integrate fact sheet, case studies into tool</td>
+<td>Final user guide</td>
+</tr>
+<tr>
+<td>16</td>
+<td>GitHub Pages deployment</td>
+<td>Configure repo, push to gh-pages, verify URL</td>
+<td>Live tool</td>
+</tr>
+<tr>
+<td>16</td>
+<td>myMLA integration docs</td>
+<td>Auth0 setup guide, deferred implementation notes</td>
+<td>Integration guide</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Launch comms</td>
+<td>Tool announcement, social media, producer email</td>
+<td>Launch package</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Producer webinar</td>
+<td>2 × 1-hour webinars (intro to tool, walkthrough)</td>
+<td>Recordings published</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Project closure</td>
+<td>Lessons learned, handover to MLA team, final invoice</td>
+<td>Closure report</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase 4 Milestone (M6): Go Live</strong> — End of Week 17</p>
+<hr />
+<h2 id="gantt-chart">3. Gantt Chart</h2>
+<pre><code>PHASE 1: Research &amp; COP Averages Update (4 weeks)
+         | W1 | W2 | W3 | W4 |
+Kickoff &amp; Setup         |████|
+Literature Review       |████|    |
+Benchmark Compilation   |████|████|
+Regional Variation      |    |████|    |
+Annual Update Method.   |    |████|
+Southern Beef CS        |    |████|    |
+Prime Lamb CS           |    |    |████|
+Goat CS                 |    |    |████|
+Phase 1 Review          |    |    |████|
+
+PHASE 2: Tool Development (8 weeks)
+         | W5 | W6 | W7 | W8 | W9 |W10 |W11 |W12 |
+Sprint 1: Architecture |████|████|    |    |    |    |    |    |
+Sprint 2: Steps 1&amp;2   |    |████|████|████|    |    |    |    |
+Sprint 3: Steps 3&amp;4   |    |    |    |████|████|████|    |    |
+Sprint 4: Features    |    |    |    |    |    |████|████|████|
+M3: Core Dev Complete  |    |    |    |    |████|    |    |    |
+M4: Feature Complete   |    |    |    |    |    |    |    |████|
+
+PHASE 3: Testing &amp; QA (3 weeks)
+         |W13 |W14 |W15 |
+Test Plan           |████|    |
+Calculation Verify  |████|    |
+Browser Testing     |████|    |
+Device Testing      |    |████|    |
+Offline Testing     |    |████|    |
+Accessibility Audit |    |████|    |
+UAT                 |    |    |████|
+Bug Fixes           |    |    |████|
+Final QA            |    |    |████|
+
+PHASE 4: Docs &amp; Launch (2 weeks)
+         |W16 |W17 |
+Tech Docs        |████|    |
+User Guide       |████|    |
+GitHub Deploy    |████|    |
+myMLA Docs       |████|    |
+Launch Comms     |    |████|
+Webinars         |    |████|
+Project Closure  |    |████|
+M6: GO LIVE      |    |████|</code></pre>
+<hr />
+<h2 id="resource-allocation">4. Resource Allocation</h2>
+<h3 id="team-hours-by-phase">4.1 Team Hours by Phase</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th style="text-align: right;">Phase 1</th>
+<th style="text-align: right;">Phase 2</th>
+<th style="text-align: right;">Phase 3</th>
+<th style="text-align: right;">Phase 4</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Director (PM)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td>Lead Developer</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">144</td>
+</tr>
+<tr>
+<td>Agricultural Analyst</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">96</td>
+</tr>
+<tr>
+<td>UX/UI Designer</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>QA Lead</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">88</td>
+</tr>
+<tr>
+<td><strong>Total hours</strong></td>
+<td style="text-align: right;"><strong>96</strong></td>
+<td style="text-align: right;"><strong>224</strong></td>
+<td style="text-align: right;"><strong>96</strong></td>
+<td style="text-align: right;"><strong>48</strong></td>
+<td style="text-align: right;"><strong>464</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="fee-by-phase">4.2 Fee by Phase</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th style="text-align: right;">Fee (excl. GST)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1</td>
+<td style="text-align: right;">$18,500</td>
+</tr>
+<tr>
+<td>Phase 2</td>
+<td style="text-align: right;">$68,000</td>
+</tr>
+<tr>
+<td>Phase 3</td>
+<td style="text-align: right;">$22,500</td>
+</tr>
+<tr>
+<td>Phase 4</td>
+<td style="text-align: right;">$11,000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>$120,000</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="dependencies-and-risks">5. Dependencies and Risks</h2>
+<h3 id="key-dependencies">5.1 Key Dependencies</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 14%" />
+<col style="width: 34%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dependency</th>
+<th>Owner</th>
+<th>Risk if Delayed</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLA branding assets (logo, colours)</td>
+<td>MLA</td>
+<td>CSS can’t be finalised</td>
+<td>Use documented hex values from SPEC</td>
+</tr>
+<tr>
+<td>Legacy tool access for import testing</td>
+<td>MLA</td>
+<td>Import feature untested</td>
+<td>Build generic import; defer tool-specific parsing</td>
+</tr>
+<tr>
+<td>Auth0 client ID for myMLA</td>
+<td>MLA IT</td>
+<td>myMLA integration deferred</td>
+<td>Document integration; proceed without it</td>
+</tr>
+<tr>
+<td>Producer reference group for UAT</td>
+<td>MLA</td>
+<td>UAT feedback late</td>
+<td>MLA to recruit 5 producers in Week 12</td>
+</tr>
+<tr>
+<td>RCS FarmEye data access</td>
+<td>MLA/RCS</td>
+<td>Benchmark figures delayed</td>
+<td>Use published reports (public)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="risk-register">5.2 Risk Register</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 31%" />
+<col style="width: 21%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope creep — additional features requested mid-project</td>
+<td>Medium</td>
+<td>High</td>
+<td>Change request process; MLA sign-off required</td>
+</tr>
+<tr>
+<td>GitHub Pages routing issues for SPA</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Use hash-based routing or configure 404.html</td>
+</tr>
+<tr>
+<td>IndexedDB data loss on browser update</td>
+<td>Low</td>
+<td>High</td>
+<td>Export/import functionality; backup reminder</td>
+</tr>
+<tr>
+<td>Accessibility issues with Chart.js</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Test with NVDA/VoiceOver early; use aria-labels</td>
+</tr>
+<tr>
+<td>Producer UAT feedback requires significant rework</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Build feedback loop in Week 14; triage issues</td>
+</tr>
+<tr>
+<td>Complex goat reconciliation confusing for test users</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Simplify UI labels; add help tooltips</td>
+</tr>
+<tr>
+<td>Benchmark data inconsistency across sources</td>
+<td>Low</td>
+<td>Low</td>
+<td>Use weighted average; document methodology</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="acceptance-criteria">6. Acceptance Criteria</h2>
+<h3 id="phase-acceptance">6.1 Phase Acceptance</h3>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Sign-off Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M2: Research Complete</td>
+<td>Dr. James Thornton (Meridian) + MLA PM</td>
+</tr>
+<tr>
+<td>M3: Core Development Complete</td>
+<td>Sarah Kelsey (Meridian) + MLA PM</td>
+</tr>
+<tr>
+<td>M4: Feature Complete</td>
+<td>Sarah Kelsey (Meridian) + MLA PM</td>
+</tr>
+<tr>
+<td>M5: QA Sign-off</td>
+<td>Dr. Wei Zhang (Meridian) + MLA PM</td>
+</tr>
+<tr>
+<td>M6: Go Live</td>
+<td>All parties</td>
+</tr>
+</tbody>
+</table>
+<h3 id="definition-of-done-for-tool">6.2 Definition of Done (for
+tool)</h3>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Done When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 1 (Trading)</td>
+<td>All 3 species tabs work; reconciliation validates; calculations
+match legacy</td>
+</tr>
+<tr>
+<td>Step 2 (Expenses)</td>
+<td>All expense categories editable; supplement allocation correct</td>
+</tr>
+<tr>
+<td>Step 3 (Labour/Overheads)</td>
+<td>All allocation bases work; costs sum correctly</td>
+</tr>
+<tr>
+<td>Step 4 (Results)</td>
+<td>COP matches legacy tool ±$0.01/kg; benchmark bars render; chart
+displays</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>Tool loads and functions with airplane mode after initial load</td>
+</tr>
+<tr>
+<td>Print/PDF</td>
+<td>A4 printout contains all results; PDF export opens in Adobe
+Reader</td>
+</tr>
+<tr>
+<td>Responsive</td>
+<td>Usable on 320px wide mobile; no horizontal overflow</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Passes WCAG 2.1 AA checklist; no keyboard traps</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>Legacy scenario URL parses correctly to new format</td>
+</tr>
+<tr>
+<td>Scenarios</td>
+<td>Save, load, compare, delete all work without data loss</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="communication-plan">7. Communication Plan</h2>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Meeting</th>
+<th>Frequency</th>
+<th>Attendees</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly status</td>
+<td>Weekly</td>
+<td>Meridian PM + MLA PM</td>
+<td>Video call (30 min)</td>
+</tr>
+<tr>
+<td>Phase review</td>
+<td>End of each phase</td>
+<td>Full project team</td>
+<td>Video call (1 hr)</td>
+</tr>
+<tr>
+<td>UAT feedback</td>
+<td>Week 14–15</td>
+<td>Meridian + producer group</td>
+<td>Email + call</td>
+</tr>
+<tr>
+<td>Launch check-in</td>
+<td>Week 16–17</td>
+<td>Full team</td>
+<td>Video call (1 hr)</td>
+</tr>
+<tr>
+<td>Ad-hoc issues</td>
+<td>As needed</td>
+<td>Meridian PM</td>
+<td>Email/chat</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Project plan prepared by Meridian Agricultural Consulting Pty
+Ltd</em><br />
+<em>MLA COP Tool Redevelopment Project — April 2026</em><br />
+<em>Reference: MLA-COP-REDEV-2026 / D6</em></p>
+</body>
+</html>

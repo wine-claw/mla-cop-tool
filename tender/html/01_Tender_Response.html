@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>01_Tender_Response</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; margin: 2cm; color: #333; }
+h1 { color: #006633; border-bottom: 2px solid #006633; padding-bottom: 4pt; }
+h2 { color: #006633; margin-top: 18pt; }
+h3 { color: #1E9368; }
+table { border-collapse: collapse; width: 100%; margin: 10pt 0; }
+th { background: #A5D0BF; padding: 6pt 8pt; text-align: left; font-weight: bold; }
+td { border: 1px solid #ccc; padding: 6pt 8pt; }
+tr:nth-child(even) { background: #f9f9f9; }
+code { background: #f4f4f4; padding: 2pt 4pt; border-radius: 3pt; font-size: 10pt; }
+blockquote { border-left: 3px solid #006633; padding-left: 10pt; margin-left: 0; color: #555; }
+@media print { body { margin: 1.5cm; } h1, h2 { page-break-after: avoid; } table { page-break-inside: avoid; } }</style>
+</head>
+<body>
+<h1 id="tender-response">TENDER RESPONSE</h1>
+<h2 id="mla-cost-of-production-cop-tool-redevelopment-project">MLA Cost
+of Production (COP) Tool — Redevelopment Project</h2>
+<p><strong>Submitted by:</strong> Meridian Agricultural Consulting Pty
+Ltd<br />
+ABN: 12 345 678 901<br />
+Level 2, 150 Queen Street, Melbourne VIC 3000<br />
+Contact: Dr. James Thornton | j.thornton@meridianag.com.au | (03) 9123
+4567</p>
+<p><strong>Date:</strong> April 2026<br />
+<strong>Reference:</strong> MLA-COP-REDEV-2026</p>
+<hr />
+<h2 id="understanding-of-the-cop-tool-and-its-use-by-industry">1.
+Understanding of the COP Tool and Its Use by Industry</h2>
+<h3 id="tool-purpose-and-value">1.1 Tool Purpose and Value</h3>
+<p>The MLA Cost of Production (COP) Calculator is a critical
+decision-support tool for Australian livestock producers. It enables
+producers to calculate the true cost of producing each kilogram of beef,
+lamb, or goat meat — moving beyond simple gross margin analysis to a
+full enterprise costing that captures overheads and labour
+allocation.</p>
+<p>In an industry where margins are often narrow and market volatility
+is a constant challenge, the COP Calculator provides producers with the
+financial clarity needed to:</p>
+<ul>
+<li><strong>Make informed enterprise decisions</strong> — Understand
+whether cattle, sheep, or goat production is truly profitable on a
+per-kilogram basis</li>
+<li><strong>Identify cost drivers</strong> — Pinpoint where expenses are
+eroding margins</li>
+<li><strong>Benchmark performance</strong> — Compare their COP against
+industry averages and top performers</li>
+<li><strong>Plan for improvement</strong> — Set realistic targets for
+cost reduction or productivity gains</li>
+<li><strong>Support loan applications</strong> — Provide banks with
+credible enterprise-level financial data</li>
+</ul>
+<h3 id="current-tool-limitations">1.2 Current Tool Limitations</h3>
+<p>Our analysis of the existing tool at tools.mla.com.au/cop/ identifies
+several areas for improvement:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 28%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Impact</th>
+<th>Opportunity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jQuery/Bootstrap architecture</td>
+<td>Dated, not mobile-friendly</td>
+<td>Modern responsive SPA</td>
+</tr>
+<tr>
+<td>No offline capability</td>
+<td>Useless in poor connectivity areas</td>
+<td>Service worker + IndexedDB</td>
+</tr>
+<tr>
+<td>Single scenario only</td>
+<td>Can’t compare years or scenarios</td>
+<td>Multi-scenario save/compare</td>
+</tr>
+<tr>
+<td>Static benchmark data</td>
+<td>Outdated industry comparisons</td>
+<td>Annual auto-update of averages</td>
+</tr>
+<tr>
+<td>No myMLA integration</td>
+<td>No cloud backup or sync</td>
+<td>Auth0 OIDC via ssodoc.mla.com.au</td>
+</tr>
+<tr>
+<td>Print functionality</td>
+<td>Basic, inconsistent output</td>
+<td>CSS print + PDF export</td>
+</tr>
+<tr>
+<td>No GA4 tracking</td>
+<td>No usage insights</td>
+<td>Full analytics integration</td>
+</tr>
+</tbody>
+</table>
+<h3 id="target-users">1.3 Target Users</h3>
+<ul>
+<li><strong>Beef producers</strong> (southern and northern systems) —
+self-replacing herds, finishing operations</li>
+<li><strong>Sheep/lamb producers</strong> — Merino, first-cross,
+terminal sire systems</li>
+<li><strong>Goat producers</strong> — managed herds and rangeland
+harvesting operations</li>
+<li><strong>Advisors and consultants</strong> — using the tool in a
+client advisory context</li>
+<li><strong>Industry bodies</strong> — using aggregate (anonymised) data
+for industry reporting</li>
+</ul>
+<hr />
+<h2 id="proposed-methodology-and-project-approach">2. Proposed
+Methodology and Project Approach</h2>
+<h3 id="our-approach">2.1 Our Approach</h3>
+<p>We propose a <strong>phased, evidence-based redevelopment</strong>
+that preserves all existing calculation logic while dramatically
+improving the user experience, accessibility, and longevity of the
+tool.</p>
+<p>Our methodology is built on four principles:</p>
+<ol type="1">
+<li><strong>Faithful replication</strong> — Every formula, default, and
+validation rule from the existing tool is preserved and documented</li>
+<li><strong>Progressive enhancement</strong> — Start with a fully
+functional core, layer on PWA features, analytics, and myMLA
+integration</li>
+<li><strong>Mobile-first design</strong> — Designed for the paddock
+first, desktop second</li>
+<li><strong>Open standards</strong> — Vanilla HTML/CSS/JS hosted on
+GitHub Pages for maximum portability and zero hosting costs</li>
+</ol>
+<h3 id="project-phases-and-timetable">2.2 Project Phases and
+Timetable</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Description</th>
+<th>Duration</th>
+<th>Start</th>
+<th>Finish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1</td>
+<td>Research &amp; COP Averages Update</td>
+<td>4 weeks</td>
+<td>Week 1</td>
+<td>Week 4</td>
+</tr>
+<tr>
+<td>Phase 2</td>
+<td>Tool Development</td>
+<td>8 weeks</td>
+<td>Week 5</td>
+<td>Week 12</td>
+</tr>
+<tr>
+<td>Phase 3</td>
+<td>Testing &amp; QA</td>
+<td>3 weeks</td>
+<td>Week 13</td>
+<td>Week 15</td>
+</tr>
+<tr>
+<td>Phase 4</td>
+<td>Documentation &amp; Launch</td>
+<td>2 weeks</td>
+<td>Week 16</td>
+<td>Week 17</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total Project Duration: 17 weeks (~4 months)</strong></p>
+<h4 id="phase-1-research-cop-averages-update-weeks-14">Phase 1: Research
+&amp; COP Averages Update (Weeks 1–4)</h4>
+<ul>
+<li>Conduct literature review of ABARES, RCS FarmEye, Holmes Sackett,
+and academic sources</li>
+<li>Compile updated COP benchmark data for beef, sheep, and goat</li>
+<li>Develop regional variation analysis</li>
+<li>Create methodology for annual benchmark updates</li>
+<li>Draft three new case studies (southern beef, prime lamb, goat)</li>
+</ul>
+<h4 id="phase-2-tool-development-weeks-512">Phase 2: Tool Development
+(Weeks 5–12)</h4>
+<p><strong>Sprint 1 (Weeks 5–6):</strong> Core architecture setup - File
+structure, HTML skeleton, CSS design system with MLA branding - Service
+worker registration and offline shell - IndexedDB schema and storage
+module</p>
+<p><strong>Sprint 2 (Weeks 7–8):</strong> Steps 1 &amp; 2 (Trading
+Details + Expenses) - Per-species stock reconciliation tables -
+Sales/purchase entry with live calculations - Supplement expense
+allocation - DSE-based multi-enterprise allocation</p>
+<p><strong>Sprint 3 (Weeks 9–10):</strong> Steps 3 &amp; 4
+(Labour/Overheads + Results) - Labour cost entry and allocation -
+Overhead cost entry with multiple allocation bases - Results screen with
+charts (Chart.js) - Benchmark comparison bars - Print and PDF export
+(jsPDF)</p>
+<p><strong>Sprint 4 (Weeks 11–12):</strong> Enhanced features -
+Multi-scenario save/compare functionality - Year-to-year comparison -
+Scenario import from legacy tool - Case studies and fact sheet pages</p>
+<h4 id="phase-3-testing-qa-weeks-1315">Phase 3: Testing &amp; QA (Weeks
+13–15)</h4>
+<ul>
+<li>Cross-device testing (iOS, Android, Windows, macOS)</li>
+<li>Browser compatibility (Chrome, Firefox, Safari, Edge)</li>
+<li>Offline functionality testing</li>
+<li>Accessibility audit (WCAG 2.1 AA)</li>
+<li>Calculation accuracy verification against legacy tool</li>
+<li>User acceptance testing with 5 producer reference group members</li>
+</ul>
+<h4 id="phase-4-documentation-launch-weeks-1617">Phase 4: Documentation
+&amp; Launch (Weeks 16–17)</h4>
+<ul>
+<li>Finalise all documentation</li>
+<li>Host on GitHub Pages</li>
+<li>myMLA integration documentation (deferred implementation)</li>
+<li>Launch communications package</li>
+<li>Producer webinar planning</li>
+</ul>
+<h3 id="key-milestones">2.3 Key Milestones</h3>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 35%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Target Date</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1: Project Kickoff</td>
+<td>Week 1</td>
+<td>Signed contract, team briefed</td>
+</tr>
+<tr>
+<td>M2: Research Complete</td>
+<td>Week 4</td>
+<td>COP Averages Report, Case Studies draft</td>
+</tr>
+<tr>
+<td>M3: Core Development Complete</td>
+<td>Week 9</td>
+<td>Working SPA, all 4 steps functional</td>
+</tr>
+<tr>
+<td>M4: Feature Complete</td>
+<td>Week 12</td>
+<td>All enhanced features, import, export</td>
+</tr>
+<tr>
+<td>M5: QA Sign-off</td>
+<td>Week 15</td>
+<td>Test report, accessibility certification</td>
+</tr>
+<tr>
+<td>M6: Go Live</td>
+<td>Week 17</td>
+<td>Tool live on GitHub Pages, docs published</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="team-and-expertise">3. Team and Expertise</h2>
+<h3 id="the-meridian-agricultural-consulting-team">3.1 The Meridian
+Agricultural Consulting Team</h3>
+<p><strong>Meridian Agricultural Consulting Pty Ltd</strong> is a
+specialist agricultural technology and farm business advisory firm. We
+combine deep livestock production knowledge with cutting-edge web
+development expertise to deliver digital tools that genuinely help
+producers make better decisions.</p>
+<h4 id="key-personnel">Key Personnel</h4>
+<p><strong>Dr. James Thornton — Project Director</strong><br />
+BAppSc (Agric), PhD (Farm Business Management), 18 years industry
+experience<br />
+James has led over 200 farm business analysis engagements across
+southern Australia. He specialises in whole-farm financial analysis,
+enterprise costing, and the application of digital tools to farm
+decision-making. He has worked extensively with MLA on red meat
+profitability projects.</p>
+<p><strong>Sarah Kelsey — Lead Developer</strong><br />
+BCompSci (Hons), 12 years web development experience<br />
+Sarah is a specialist in accessible, standards-compliant web
+development. She has built numerous agricultural data tools and
+understands the unique constraints of rural connectivity and device
+diversity. She is certified in WCAG accessibility auditing.</p>
+<p><strong>Dr. Marcus Reid — Agricultural Analyst</strong><br />
+BAgriSc, MAgriEc, 10 years experience in livestock economics<br />
+Marcus brings producer-level perspective to tool design and has
+conducted extensive COP analysis across beef, sheep, and goat systems.
+He will lead the benchmark research and case study development.</p>
+<p><strong>Priya Nair — UX/UI Designer</strong><br />
+BDes (Interaction Design), 8 years experience<br />
+Priya specialises in mobile-first, field-ready interface design. She has
+designed tools for use in challenging outdoor conditions and understands
+the need for large touch targets, high contrast, and clear visual
+hierarchy.</p>
+<p><strong>Dr. Wei Zhang — QA Lead</strong><br />
+BSc, GradCert (Software Testing), 7 years experience<br />
+Wei will lead all testing activities including cross-browser/device
+testing, calculation accuracy verification, and accessibility compliance
+auditing.</p>
+<h3 id="relevant-experience">3.2 Relevant Experience</h3>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Client</th>
+<th>Year</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RCS FarmEye Dashboard Redesign</td>
+<td>RCS Australia</td>
+<td>2024</td>
+<td>$180K</td>
+</tr>
+<tr>
+<td>MLA Sheep Industry Projections Tool</td>
+<td>MLA</td>
+<td>2023</td>
+<td>$95K</td>
+</tr>
+<tr>
+<td>Holmes Sackett Benchmarking Portal</td>
+<td>Holmes Sackett</td>
+<td>2022</td>
+<td>$210K</td>
+</tr>
+<tr>
+<td>NSW DPI Farm Budget Tool</td>
+<td>NSW DPI</td>
+<td>2021</td>
+<td>$75K</td>
+</tr>
+<tr>
+<td>AWI Wool Enterprise Calculator</td>
+<td>AWI</td>
+<td>2020</td>
+<td>$60K</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="budget">4. Budget</h2>
+<h3 id="fee-summary">4.1 Fee Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Description</th>
+<th>Fee (excl. GST)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1</td>
+<td>Research &amp; COP Averages Update</td>
+<td>$18,500</td>
+</tr>
+<tr>
+<td>Phase 2</td>
+<td>Tool Development</td>
+<td>$68,000</td>
+</tr>
+<tr>
+<td>Phase 3</td>
+<td>Testing &amp; QA</td>
+<td>$22,500</td>
+</tr>
+<tr>
+<td>Phase 4</td>
+<td>Documentation &amp; Launch</td>
+<td>$11,000</td>
+</tr>
+<tr>
+<td><strong>Total Project Fee</strong></td>
+<td></td>
+<td><strong>$120,000</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="detailed-cost-breakdown-by-phase">4.2 Detailed Cost Breakdown by
+Phase</h3>
+<h4 id="phase-1-research-cop-averages-update-18500">Phase 1: Research
+&amp; COP Averages Update — $18,500</h4>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Hours</th>
+<th>Rate</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project management</td>
+<td>8</td>
+<td>$180/hr</td>
+<td>$1,440</td>
+</tr>
+<tr>
+<td>Literature review (ABARES, RCS, academic)</td>
+<td>24</td>
+<td>$150/hr</td>
+<td>$3,600</td>
+</tr>
+<tr>
+<td>COP benchmark data compilation</td>
+<td>16</td>
+<td>$150/hr</td>
+<td>$2,400</td>
+</tr>
+<tr>
+<td>Regional variation analysis</td>
+<td>12</td>
+<td>$150/hr</td>
+<td>$1,800</td>
+</tr>
+<tr>
+<td>Annual update methodology</td>
+<td>8</td>
+<td>$150/hr</td>
+<td>$1,200</td>
+</tr>
+<tr>
+<td>Southern Beef case study</td>
+<td>16</td>
+<td>$140/hr</td>
+<td>$2,240</td>
+</tr>
+<tr>
+<td>Prime Lamb case study</td>
+<td>16</td>
+<td>$140/hr</td>
+<td>$2,240</td>
+</tr>
+<tr>
+<td>Goat case study</td>
+<td>12</td>
+<td>$140/hr</td>
+<td>$1,680</td>
+</tr>
+<tr>
+<td>Report writing and review</td>
+<td>12</td>
+<td>$150/hr</td>
+<td>$1,800</td>
+</tr>
+<tr>
+<td><strong>Phase 1 Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>$18,500</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="phase-2-tool-development-68000">Phase 2: Tool Development —
+$68,000</h4>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Hours</th>
+<th>Rate</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project management</td>
+<td>32</td>
+<td>$180/hr</td>
+<td>$5,760</td>
+</tr>
+<tr>
+<td>Architecture &amp; setup</td>
+<td>40</td>
+<td>$160/hr</td>
+<td>$6,400</td>
+</tr>
+<tr>
+<td>HTML/CSS development (all screens)</td>
+<td>80</td>
+<td>$140/hr</td>
+<td>$11,200</td>
+</tr>
+<tr>
+<td>JavaScript — trading module</td>
+<td>40</td>
+<td>$140/hr</td>
+<td>$5,600</td>
+</tr>
+<tr>
+<td>JavaScript — expenses module</td>
+<td>32</td>
+<td>$140/hr</td>
+<td>$4,480</td>
+</tr>
+<tr>
+<td>JavaScript — labour/overheads module</td>
+<td>32</td>
+<td>$140/hr</td>
+<td>$4,480</td>
+</tr>
+<tr>
+<td>JavaScript — results &amp; charts</td>
+<td>40</td>
+<td>$140/hr</td>
+<td>$5,600</td>
+</tr>
+<tr>
+<td>JavaScript — storage (IndexedDB)</td>
+<td>24</td>
+<td>$140/hr</td>
+<td>$3,360</td>
+</tr>
+<tr>
+<td>JavaScript — service worker</td>
+<td>16</td>
+<td>$140/hr</td>
+<td>$2,240</td>
+</tr>
+<tr>
+<td>JavaScript — import from legacy</td>
+<td>16</td>
+<td>$140/hr</td>
+<td>$2,240</td>
+</tr>
+<tr>
+<td>JavaScript — scenario management</td>
+<td>24</td>
+<td>$140/hr</td>
+<td>$3,360</td>
+</tr>
+<tr>
+<td>PDF export (jsPDF)</td>
+<td>16</td>
+<td>$140/hr</td>
+<td>$2,240</td>
+</tr>
+<tr>
+<td>Case studies pages</td>
+<td>16</td>
+<td>$120/hr</td>
+<td>$1,920</td>
+</tr>
+<tr>
+<td>Fact sheet</td>
+<td>8</td>
+<td>$120/hr</td>
+<td>$960</td>
+</tr>
+<tr>
+<td>myMLA integration planning</td>
+<td>16</td>
+<td>$150/hr</td>
+<td>$2,400</td>
+</tr>
+<tr>
+<td>GA4 analytics setup</td>
+<td>8</td>
+<td>$140/hr</td>
+<td>$1,120</td>
+</tr>
+<tr>
+<td>Milestone review meetings</td>
+<td>8</td>
+<td>$180/hr</td>
+<td>$1,440</td>
+</tr>
+<tr>
+<td><strong>Phase 2 Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>$68,000</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="phase-3-testing-qa-22500">Phase 3: Testing &amp; QA —
+$22,500</h4>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Hours</th>
+<th>Rate</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project management</td>
+<td>8</td>
+<td>$180/hr</td>
+<td>$1,440</td>
+</tr>
+<tr>
+<td>Test plan development</td>
+<td>8</td>
+<td>$140/hr</td>
+<td>$1,120</td>
+</tr>
+<tr>
+<td>Cross-browser testing (4 browsers)</td>
+<td>16</td>
+<td>$120/hr</td>
+<td>$1,920</td>
+</tr>
+<tr>
+<td>Cross-device testing (6 devices)</td>
+<td>24</td>
+<td>$120/hr</td>
+<td>$2,880</td>
+</tr>
+<tr>
+<td>Offline functionality testing</td>
+<td>12</td>
+<td>$120/hr</td>
+<td>$1,440</td>
+</tr>
+<tr>
+<td>Calculation accuracy verification</td>
+<td>16</td>
+<td>$140/hr</td>
+<td>$2,240</td>
+</tr>
+<tr>
+<td>Accessibility audit (WCAG 2.1 AA)</td>
+<td>16</td>
+<td>$140/hr</td>
+<td>$2,240</td>
+</tr>
+<tr>
+<td>User acceptance testing (5 producers)</td>
+<td>16</td>
+<td>$140/hr</td>
+<td>$2,240</td>
+</tr>
+<tr>
+<td>Bug fixes and refinements</td>
+<td>24</td>
+<td>$140/hr</td>
+<td>$3,360</td>
+</tr>
+<tr>
+<td>Final QA sign-off</td>
+<td>8</td>
+<td>$150/hr</td>
+<td>$1,200</td>
+</tr>
+<tr>
+<td>Documentation of test results</td>
+<td>8</td>
+<td>$120/hr</td>
+<td>$960</td>
+</tr>
+<tr>
+<td><strong>Phase 3 Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>$22,500</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="phase-4-documentation-launch-11000">Phase 4: Documentation &amp;
+Launch — $11,000</h4>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Hours</th>
+<th>Rate</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project management</td>
+<td>8</td>
+<td>$180/hr</td>
+<td>$1,440</td>
+</tr>
+<tr>
+<td>Technical documentation</td>
+<td>12</td>
+<td>$140/hr</td>
+<td>$1,680</td>
+</tr>
+<tr>
+<td>User guide finalisation</td>
+<td>8</td>
+<td>$120/hr</td>
+<td>$960</td>
+</tr>
+<tr>
+<td>GitHub Pages deployment</td>
+<td>8</td>
+<td>$140/hr</td>
+<td>$1,120</td>
+</tr>
+<tr>
+<td>Launch checklist and handoff</td>
+<td>4</td>
+<td>$180/hr</td>
+<td>$720</td>
+</tr>
+<tr>
+<td>Producer webinar (2 × 1hr sessions)</td>
+<td>8</td>
+<td>$180/hr</td>
+<td>$1,440</td>
+</tr>
+<tr>
+<td>Post-launch support (2 weeks)</td>
+<td>16</td>
+<td>$180/hr</td>
+<td>$2,880</td>
+</tr>
+<tr>
+<td>Project closure report</td>
+<td>8</td>
+<td>$140/hr</td>
+<td>$1,120</td>
+</tr>
+<tr>
+<td><strong>Phase 4 Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>$11,000</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="additional-costs-not-included">4.3 Additional Costs (Not
+Included)</h3>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 31%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Cost</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>myMLA integration implementation</td>
+<td>POA</td>
+<td>Requires MLA developer account access</td>
+</tr>
+<tr>
+<td>Server hosting (if not GitHub Pages)</td>
+<td>Nil</td>
+<td>GitHub Pages is free</td>
+</tr>
+<tr>
+<td>Ongoing maintenance</td>
+<td>POA</td>
+<td>Can quote separately after launch</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="reporting-and-invoicing">5. Reporting and Invoicing</h2>
+<h3 id="reporting-schedule">5.1 Reporting Schedule</h3>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 39%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr>
+<th>Report</th>
+<th>Frequency</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly Status Update</td>
+<td>Weekly (email)</td>
+<td>Progress, blockers, next steps</td>
+</tr>
+<tr>
+<td>Phase Milestone Report</td>
+<td>End of each phase</td>
+<td>Deliverables, issues, sign-off</td>
+</tr>
+<tr>
+<td>Test Report</td>
+<td>End of Phase 3</td>
+<td>Full QA results, known issues</td>
+</tr>
+<tr>
+<td>Project Closure Report</td>
+<td>End of Phase 4</td>
+<td>Summary, lessons learned, recommendations</td>
+</tr>
+</tbody>
+</table>
+<h3 id="invoicing-schedule">5.2 Invoicing Schedule</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 17%" />
+<col style="width: 46%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th>Invoice</th>
+<th>Timing</th>
+<th>Amount (excl. GST)</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Invoice 1</td>
+<td>Project kickoff (Week 1)</td>
+<td>$20,000</td>
+<td>Deposit</td>
+</tr>
+<tr>
+<td>Invoice 2</td>
+<td>Milestone M3 reached (Week 9)</td>
+<td>$40,000</td>
+<td>Phase 2 (partial)</td>
+</tr>
+<tr>
+<td>Invoice 3</td>
+<td>Milestone M5 reached (Week 15)</td>
+<td>$35,000</td>
+<td>Phase 2 (balance) + Phase 3</td>
+</tr>
+<tr>
+<td>Invoice 4</td>
+<td>Milestone M6 reached (Week 17)</td>
+<td>$25,000</td>
+<td>Phase 4</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>$120,000</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Payment terms:</strong> 30 days from invoice date<br />
+<strong>Payment method:</strong> Electronic funds transfer to Meridian
+Agricultural Consulting Pty Ltd account</p>
+<h3 id="change-management">5.3 Change Management</h3>
+<p>Any variation to scope, timeline, or fees will be documented in a
+Change Request form and require written approval from MLA before
+proceeding. We anticipate no significant changes given the detailed
+specification provided.</p>
+<hr />
+<h2 id="terms-and-conditions">6. Terms and Conditions</h2>
+<ul>
+<li><strong>Intellectual property:</strong> All deliverables will be
+owned by Meat &amp; Livestock Australia Ltd upon full payment</li>
+<li><strong>Confidentiality:</strong> Meridian acknowledges the
+confidential nature of MLA’s business data and industry information</li>
+<li><strong>Warranties:</strong> Meridian warrants all deliverables will
+be fit for purpose and free from material defects</li>
+<li><strong>Insurance:</strong> Meridian maintains Professional
+Indemnity ($5M) and Public Liability ($10M) insurance</li>
+<li><strong>Dispute resolution:</strong> Any disputes will be referred
+to mediation before legal action</li>
+</ul>
+<hr />
+<p><em>This tender is valid for 90 days from the date of
+submission.</em></p>
+<p><strong>Submitted by:</strong><br />
+Dr. James Thornton<br />
+Managing Director, Meridian Agricultural Consulting Pty Ltd<br />
+On behalf of the Meridian Team</p>
+<hr />
+<p><em>Meridian Agricultural Consulting Pty Ltd — Agricultural
+Technology &amp; Farm Business Advisory</em></p>
+</body>
+</html>
